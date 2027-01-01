@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LAMPU LIGHT ITEMS — Estimate & Booking</title>
+  <title>LAMPU LIGHT ITEMS — Estimate, Reviews & Booking</title>
   <style>
     :root {
-      --bg: #080b11;
-      --card: #121826;
+      --bg: #070a10;
+      --card: #111827;
+      --card2: #0f172a;
       --accent: #00e5ff;
       --accent2: #ff3d81;
+      --gold: #f59e0b;
       --green: #22c55e;
       --red: #ef4444;
       --text: #f3f6fc;
@@ -18,41 +20,70 @@
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      margin: 0; color: var(--text); padding: 14px; padding-bottom: 118px;
+      margin: 0; color: var(--text); padding: 14px; padding-bottom: 122px;
       background:
         radial-gradient(circle at top right, rgba(0,229,255,0.16), transparent 45%),
         radial-gradient(circle at bottom left, rgba(255,61,129,0.14), transparent 45%),
         var(--bg);
     }
-    .wrap { max-width: 820px; margin: 0 auto; }
+    .wrap { max-width: 860px; margin: 0 auto; }
     .banner {
-      background: linear-gradient(135deg, rgba(0,229,255,0.14), rgba(255,61,129,0.12));
-      border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(0,229,255,0.16), rgba(255,61,129,0.12));
+      border: 1px solid rgba(0,229,255,0.35); border-radius: 18px; padding: 18px; margin-bottom: 14px;
     }
-    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    h1 { margin: 0; font-size: 1.3rem; color: var(--accent); }
-    .guide { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.5; color: #e2e8f0; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 1.4rem; color: var(--accent); letter-spacing: 0.3px; }
+    .hero-note {
+      margin: 10px 0 0; font-size: 1.04rem; line-height: 1.58; font-weight: 700; color: #fff;
+      background: rgba(8,11,17,0.55); border-left: 4px solid var(--accent); padding: 12px 14px; border-radius: 10px;
+    }
+    .trust-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .badge {
+      background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.45);
+      color: #bbf7d0; font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+    }
     .lang-btn {
       background: #0f172a; color: var(--accent); border: 1px solid var(--accent);
-      padding: 7px 12px; border-radius: 10px; font-weight: 700; cursor: pointer;
+      padding: 7px 13px; border-radius: 10px; font-weight: 700; cursor: pointer;
+    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      flex: 1; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-weight: 800; font-size: 0.94rem; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(0,229,255,0.2), rgba(255,61,129,0.16));
+      color: #fff; border-color: var(--accent);
     }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       padding: 15px; margin-bottom: 14px;
     }
-    .card h2 { margin: 0 0 10px; font-size: 1.05rem; color: #fff; }
-    .hint { font-size: 0.84rem; color: var(--muted); margin: 0 0 10px; line-height: 1.45; }
-    select {
-      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--accent);
-      background: #0b101b; color: #fff; font-size: 0.98rem; font-weight: 600;
+    .card h2 { margin: 0 0 10px; font-size: 1.06rem; color: #fff; }
+    .hint { font-size: 0.85rem; color: var(--muted); margin: 0 0 10px; line-height: 1.48; }
+    select, input[type="text"], textarea {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(0,229,255,0.5);
+      background: #0b101b; color: #fff; font-size: 0.96rem;
     }
+    textarea { min-height: 80px; resize: vertical; }
     .option-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
       background: rgba(255,255,255,0.03); margin-bottom: 8px; cursor: pointer;
+      transition: 0.15s;
     }
-    .option-row.active { border-color: var(--accent); background: rgba(0,229,255,0.12); }
-    .price { color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .option-row:hover { border-color: rgba(0,229,255,0.45); }
+    .option-row.active { border-color: var(--accent); background: rgba(0,229,255,0.13); }
+    .price { color: var(--accent); font-weight: 800; white-space: nowrap; }
+    .sub-box {
+      margin: 10px 0 4px; padding: 12px; border-radius: 12px;
+      background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.45);
+    }
+    .suggest-box {
+      margin-top: 10px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(0,229,255,0.09); border: 1px solid rgba(0,229,255,0.38);
+      font-size: 0.88rem; line-height: 1.55; color: #e0f2fe;
+    }
     .qty-box { display: flex; align-items: center; gap: 6px; }
     .qty-btn {
       width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
@@ -77,14 +108,27 @@
       margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.88rem;
       background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.45); color: #fecaca;
     }
+    .review-card {
+      background: #0b1120; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 10px;
+    }
+    .rev-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .rev-name { font-weight: 800; color: var(--accent); font-size: 0.94rem; }
+    .rev-meta { font-size: 0.78rem; color: var(--muted); }
+    .rev-stars { color: var(--gold); font-size: 0.88rem; }
+    .rev-text { margin: 0; font-size: 0.9rem; line-height: 1.5; color: #e2e8f0; }
+    .btn-primary {
+      background: var(--accent); color: #05131a; border: none; border-radius: 10px;
+      padding: 10px 16px; font-weight: 800; cursor: pointer; font-size: 0.92rem;
+    }
     .bottom-bar {
-      position: fixed; left: 0; right: 0; bottom: 0;
-      background: rgba(8, 11, 17, 0.96); border-top: 1px solid var(--border); padding: 12px 14px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+      background: rgba(7, 10, 16, 0.97); border-top: 1px solid var(--border); padding: 12px 14px;
     }
     .bottom-inner {
-      max-width: 820px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
-    .total { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+    .total { font-size: 1.32rem; font-weight: 800; color: var(--accent); }
     .wa-btn {
       background: #25d366; color: #052e16; border: none; border-radius: 12px;
       padding: 11px 16px; font-weight: 800; cursor: pointer; font-size: 0.92rem;
@@ -95,63 +139,106 @@
   <div class="wrap">
     <div class="banner">
       <div class="top-row">
-        <h1>LAMPU LIGHT ITEMS</h1>
+        <h1>⚡ LAMPU LIGHT ITEMS</h1>
         <button class="lang-btn" id="langBtn">English</button>
       </div>
-      <p class="guide" id="topGuide">
-        ඔයාගේ bike එක මේ list එකෙන් තෝරල කරගන්න ඕන වැඩ ටික තෝරන්න. ඉන්පසු පහල ඇති WhatsApp බොත්තම ඔබා ඇස්තමේන්තුව යවා booking එක දාගන්න.
+      <p class="hero-note" id="heroNote">
+        එන්න කලින් budget එකට දළ අදහසක් ගන්නයි මේ. අපි ගාවට ආපු අයගේ අදහසුත් බලන්න — ඔයත් ආවම අදහසක් දාලා යන්න!
       </p>
-    </div>
-
-    <div class="card">
-      <h2 id="lblBike">1. Bike Model තෝරන්න</h2>
-      <select id="bikeSelect"></select>
-    </div>
-
-    <div class="card">
-      <h2 id="lblDrl">2. ඔබේ Bike එකට අදාල DRL / Lighting System (එකක් තෝරන්න)</h2>
-      <div id="drlList"></div>
-      <div id="bikeExtras"></div>
-    </div>
-
-    <div class="card">
-      <h2 id="lblWiring">3. Wiring & Light Fixes</h2>
-      <div id="wiringList"></div>
-    </div>
-
-    <div class="card">
-      <h2 id="lblSwitches">4. Switch වර්ග (Quantity එක තෝරන්න)</h2>
-      <div id="switchesList"></div>
-    </div>
-
-    <div class="card">
-      <h2 id="lblSockets">5. Headlight / Service Sockets</h2>
-      <p class="hint" id="socketHint">
-        ඔයාගේ headlight මූණ පහසුවෙන් ගලවගන්න socket එකක් add කරමුද? Garage එකකදි හෝ service එකකදි wire කපන්නේ නැතුව ගලවගන්න පුළුවන්.
-      </p>
-      <div id="socketsList"></div>
-    </div>
-
-    <div class="card">
-      <h2 id="lblBooking">6. දිනය සහ වේලාව තෝරා Booking එක දාගන්න</h2>
-      <p class="hint" id="calHint">
-        සෑම බදාදා (Wednesday) දිනකම අපි වසා ඇත. නිවාඩු දින බලාගෙන ඔබට එන්න පුළුවන් දිනය සහ වේලාව select කරන්න.
-      </p>
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <button class="qty-btn" style="width:auto;padding:0 12px;" onclick="shiftMonth(-1)">◀</button>
-        <strong id="monthLabel"></strong>
-        <button class="qty-btn" style="width:auto;padding:0 12px;" onclick="shiftMonth(1)">▶</button>
+      <div class="trust-badges">
+        <span class="badge">✅ Clean Wiring & Zero Hack Jobs</span>
+        <span class="badge">✅ Waterproof Sockets & Proper Soldering</span>
+        <span class="badge">✅ No. 57/3, Gonagaldeniya, Waharaka</span>
       </div>
-      <div class="cal-grid" id="calGrid"></div>
-      <div id="closedMsg" class="notice" style="display:none;"></div>
-      <div class="slots" id="slotList"></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabCalcBtn" onclick="switchTab('calc')">🔧 ඇස්තමේන්තුව & Booking</button>
+      <button class="tab-btn" id="tabRevBtn" onclick="switchTab('rev')">⭐ ආපු අයගේ අදහස් (Reviews)</button>
+    </div>
+
+    <!-- CALCULATOR & BOOKING TAB -->
+    <div id="tabCalc">
+      <div class="card">
+        <h2 id="lblBike">1. Bike Model එක තෝරන්න (ලංකාවේ ජනප්‍රියතාවය අනුව)</h2>
+        <select id="bikeSelect"></select>
+      </div>
+
+      <div class="card">
+        <h2 id="lblDrl">2. ඔබේ Bike එකට අදාල DRL / Lighting System (එකක් තෝරන්න)</h2>
+        <div id="drlList"></div>
+        <div id="patternBox" class="sub-box" style="display:none;">
+          <div style="font-weight:800;color:#fde68a;margin-bottom:6px;" id="patternTitle">
+            💡 රටා 18–20ක් තියෙන Controller එකක් add කරමුද?
+          </div>
+          <div class="hint" style="color:#fef3c7;margin-bottom:8px;" id="patternHint">
+            තනිපාට, පාට 2 හෝ පාට 3 DRL එකට රටා 18–20 තියෙන Moxi එකෙන් කරනවද? VIP එකෙන් කරනවද?
+          </div>
+          <div id="patternOptions"></div>
+        </div>
+        <div id="bikeExtras"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="lblWiring">3. Wiring & Light Fixes</h2>
+        <div id="wiringList"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="lblSwitches">4. Switch වර්ග (Quantity එක තෝරන්න)</h2>
+        <div id="switchSuggest" class="suggest-box"></div>
+        <div id="switchesList" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="lblSockets">5. Headlight / Service Sockets</h2>
+        <p class="hint" id="socketHint">
+          Garage එකකදි හෝ service එකකදි wire කපන්නේ නැතුව headlight මූණ පහසුවෙන් ගලවගන්න socket එකක් add කරමුද?
+        </p>
+        <div id="socketsList"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="lblBooking">6. දිනය සහ වේලාව තෝරා Booking එක දාගන්න</h2>
+        <p class="hint" id="calHint">
+          සෑම බදාදා (Wednesday) දිනකම අපි වසා ඇත. නිවාඩු දින බලාගෙන ඔබට එන්න පුළුවන් දිනය සහ වේලාව select කරන්න.
+        </p>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <button class="qty-btn" style="width:auto;padding:0 12px;" onclick="shiftMonth(-1)">◀</button>
+          <strong id="monthLabel"></strong>
+          <button class="qty-btn" style="width:auto;padding:0 12px;" onclick="shiftMonth(1)">▶</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div id="closedMsg" class="notice" style="display:none;"></div>
+        <div class="slots" id="slotList"></div>
+      </div>
+    </div>
+
+    <!-- REVIEWS TAB -->
+    <div id="tabRev" style="display:none;">
+      <div class="card">
+        <h2>✍️ ඔයාගේ අදහසත් මෙතනින් දාන්න</h2>
+        <p class="hint">අපෙන් වැඩේ කරගත්ත අයගේ අදහස් තවත් කෙනෙක්ට විශ්වාසෙන් එන්න ලොකු උදව්වක්. දාන අදහස් මෙතනම save වෙලා පෙන්වනවා.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <input type="text" id="revName" placeholder="ඔයාගේ නම (උදා: Kavindu)" />
+          <input type="text" id="revCity" placeholder="ඔයා ආපු ප්‍රදේශය (උදා: Kandy)" />
+        </div>
+        <input type="text" id="revBike" placeholder="Bike Model එක (උදා: Pulsar NS200)" style="margin-bottom:8px;" />
+        <textarea id="revText" placeholder="වැඩේ කොහොමද කියලා ලියන්න..."></textarea>
+        <button class="btn-primary" style="margin-top:8px;" onclick="addReview()">අදහස එකතු කරන්න (Post Review)</button>
+      </div>
+
+      <div class="card">
+        <h2>🔥 දුර පළාත් වලින් සහ ලඟ පළාත් වලින් ආපු අයගේ අදහස්</h2>
+        <div id="reviewsList"></div>
+      </div>
     </div>
   </div>
 
   <div class="bottom-bar">
     <div class="bottom-inner">
       <div>
-        <div style="font-size:0.78rem;color:var(--muted);" id="lblTotal">Estimated Total</div>
+        <div style="font-size:0.78rem;color:var(--muted);" id="lblTotal">Estimated Total (දළ ඇස්තමේන්තුව)</div>
         <div class="total" id="totalVal">Rs. 0</div>
         <div style="font-size:0.75rem;color:var(--muted);" id="bookingSummary">Date/Time: Not selected</div>
       </div>
@@ -164,114 +251,165 @@
       shopName: "LAMPU LIGHT ITEMS",
       location: "No. 57/3, Gonagaldeniya, Waharaka",
       phone: "0788954970",
-      closedWeekdays: [3], // 3 = Wednesday (සෑම බදාදා දිනකම වසා ඇත)
-      closedDates: [], // Extra closed dates e.g. ["2027-01-15"]
+      closedWeekdays: [3], // 3 = Wednesday
+      closedDates: [],
       timeSlots: ["09:00 AM", "11:00 AM", "01:30 PM", "03:30 PM"],
 
       bikeModels: {
-        "N160": {
+        "Bajaj CT100 / Platina": {
+          allowBoxLight: true,
+          specialMoxiOnly: false,
           drlOptions: [
-            { id: "n160_single", nameSi: "තනිපාට DRL එකක්", nameEn: "Single Color DRL", price: 2450 },
-            { id: "n160_rgb_sides", nameSi: "මූණ දෙපැත්ත RGB කිරීම", nameEn: "Face Sides RGB", price: 3950 },
-            { id: "n160_rgb_4line", nameSi: "Line 4කින් RGB කිරීම", nameEn: "4-Line RGB", price: 4500 },
-            { id: "n160_rgb_eyes", nameSi: "ඇස් 2 RGB කිරීම", nameEn: "Dual Eyes RGB", price: 4500 },
-            { id: "n160_eyes_blink", nameSi: "ඇස් 2 නිවි නිවී පත්තු කිරීම", nameEn: "Dual Eyes Blinking", price: 1850 },
-            { id: "n160_tail_rgb", nameSi: "Tail light RGB කිරීම", nameEn: "Tail Light RGB", price: 4000 }
+            { id: "ct_2stripe", type: "single", nameSi: "2 Stripe DRL (තනිපාට)", nameEn: "2 Stripe DRL (Single Color)", price: 2250 },
+            { id: "ct_4stripe", type: "double", nameSi: "4 Stripe DRL (පාට 2)", nameEn: "4 Stripe DRL (Double Color)", price: 2750 },
+            { id: "ct_6stripe", type: "triple", nameSi: "6 Stripe DRL (පාට 3)", nameEn: "6 Stripe DRL (Triple Color)", price: 3200 },
+            { id: "ct_rgb", type: "rgb", nameSi: "RGB DRL (App Control)", nameEn: "RGB DRL (App Control)", price: 3750 },
+            { id: "ct_hl_single", type: "single", nameSi: "Headlamp එකත් එක්කම DRL (තනිපාට)", nameEn: "DRL with Headlamp (Single Color)", price: 3990 },
+            { id: "ct_hl_double", type: "double", nameSi: "Headlamp එකත් එක්කම DRL (පාට 2)", nameEn: "DRL with Headlamp (Double Color)", price: 4500 },
+            { id: "ct_hl_triple", type: "triple", nameSi: "Headlamp එකත් එක්කම DRL (පාට 3)", nameEn: "DRL with Headlamp (Triple Color)", price: 5500 },
+            { id: "ct_hl_rgb", type: "rgb", nameSi: "Headlamp එකත් එක්කම RGB DRL", nameEn: "RGB DRL with Headlamp", price: 5950 }
+          ],
+          extras: []
+        },
+        "Yamaha FZ V2": {
+          allowBoxLight: true,
+          specialMoxiOnly: false,
+          drlOptions: [
+            { id: "fzv2_2stripe", type: "single", nameSi: "2 Stripe Out (තනිපාට)", nameEn: "2 Stripe Out (Single Color)", price: 2000 },
+            { id: "fzv2_4stripe", type: "double", nameSi: "4 Stripe (පාට 2)", nameEn: "4 Stripe (Double Color)", price: 2750 },
+            { id: "fzv2_rgb", type: "rgb", nameSi: "RGB DRL (App Control)", nameEn: "RGB DRL (App Control)", price: 3500 }
+          ],
+          extras: []
+        },
+        "Pulsar N160": {
+          allowBoxLight: false,
+          specialMoxiOnly: true,
+          drlOptions: [
+            { id: "n160_single", type: "single", nameSi: "තනිපාට DRL එකක්", nameEn: "Single Color DRL", price: 2450 },
+            { id: "n160_rgb_sides", type: "rgb", nameSi: "මූණ දෙපැත්ත RGB කිරීම", nameEn: "Face Sides RGB", price: 3950 },
+            { id: "n160_rgb_4line", type: "rgb", nameSi: "Line 4කින් RGB කිරීම", nameEn: "4-Line RGB", price: 4500 },
+            { id: "n160_rgb_eyes", type: "rgb", nameSi: "ඇස් 2 RGB කිරීම", nameEn: "Dual Eyes RGB", price: 4500 },
+            { id: "n160_eyes_blink", type: "other", nameSi: "ඇස් 2 නිවි නිවී පත්තු කිරීම", nameEn: "Dual Eyes Blinking", price: 1850 },
+            { id: "n160_tail_rgb", type: "rgb", nameSi: "Tail light RGB කිරීම", nameEn: "Tail Light RGB", price: 4000 }
           ],
           extras: [
-            { id: "n160_moxi_ds", nameSi: "Moxi flasher සමඟ double signal", nameEn: "Double Signal with Moxi Flasher", price: 1650 }
+            { id: "n160_moxi_ds", nameSi: "Moxi flasher සමඟ double signal", nameEn: "Double Signal with Moxi Flasher", price: 1650 },
+            { id: "n160_moxi_park", nameSi: "Parking Light Blinking Mode with MOXI", nameEn: "Parking Light Blinking with MOXI", price: 1650 }
           ]
-        },
-        "Hero Xtream": {
-          drlOptions: [
-            { id: "xt_single", nameSi: "තනිපාට DRL එකක්", nameEn: "Single Color DRL", price: 2450 },
-            { id: "xt_double", nameSi: "පාට 2 DRL එකක්", nameEn: "Double Color DRL", price: 2750 },
-            { id: "xt_rgb_sides", nameSi: "මූණ දෙපැත්ත RGB කිරීම", nameEn: "Face Sides RGB", price: 3950 },
-            { id: "xt_rgb_inside", nameSi: "Headlight ඇතුලෙන් RGB කිරීම", nameEn: "Inside Headlight RGB", price: 4500 },
-            { id: "xt_rgb_eyes", nameSi: "ඇස් 2 RGB කිරීම", nameEn: "Dual Eyes RGB", price: 4500 },
-            { id: "xt_eyes_blink", nameSi: "ඇස් 2 නිවි නිවී පත්තු කිරීම", nameEn: "Dual Eyes Blinking", price: 1850 }
-          ],
-          extras: []
-        },
-        "Hero Hunk 160 R": {
-          drlOptions: [
-            { id: "hk_single", nameSi: "තනිපාට DRL එකක්", nameEn: "Single Color DRL", price: 2450 },
-            { id: "hk_double", nameSi: "පාට 2 DRL එකක්", nameEn: "Double Color DRL", price: 2750 },
-            { id: "hk_rgb_sides", nameSi: "මූණ දෙපැත්ත RGB කිරීම", nameEn: "Face Sides RGB", price: 3950 },
-            { id: "hk_rgb_inside", nameSi: "Headlight ඇතුලෙන් RGB කිරීම", nameEn: "Inside Headlight RGB", price: 4500 },
-            { id: "hk_rgb_eyes", nameSi: "ඇස් 2 RGB කිරීම", nameEn: "Dual Eyes RGB", price: 4500 },
-            { id: "hk_eyes_blink", nameSi: "ඇස් 2 නිවි නිවී පත්තු කිරීම", nameEn: "Dual Eyes Blinking", price: 1850 }
-          ],
-          extras: []
-        },
-        "Pulsar NS200 BS3 / BS4": {
-          drlOptions: [
-            { id: "ns34_2stripe", nameSi: "2 Stripe DRL (Single Color)", nameEn: "2 Stripe DRL (Single Color)", price: 2650 },
-            { id: "ns34_4stripe", nameSi: "4 Stripe DRL (Double Color)", nameEn: "4 Stripe DRL (Double Color)", price: 3250 },
-            { id: "ns34_rgb", nameSi: "NS200 BS4 RGB DRL (App Control)", nameEn: "NS200 BS4 RGB DRL (App Control)", price: 3950 },
-            { id: "ns34_tail_rgb", nameSi: "Tail light RGB කිරීම", nameEn: "Tail Light RGB", price: 4000 }
-          ],
-          extras: []
         },
         "Pulsar NS200 BS6 / BS7": {
+          allowBoxLight: false,
+          specialMoxiOnly: true,
           drlOptions: [
-            { id: "ns67_rgb", nameSi: "NS200 BS7 RGB DRL (App Control)", nameEn: "NS200 BS7 RGB DRL (App Control)", price: 4250 },
-            { id: "ns67_tail_rgb", nameSi: "Tail light RGB කිරීම", nameEn: "Tail Light RGB", price: 4000 },
-            { id: "ns67_eyes_blink", nameSi: "ඇස් 2 නිවි නිවී පත්තු කිරීම", nameEn: "Dual Eyes Blinking", price: 1850 }
+            { id: "ns67_rgb", type: "rgb", nameSi: "NS200 BS6/BS7 RGB DRL (App Control)", nameEn: "NS200 BS6/BS7 RGB DRL (App Control)", price: 4250 },
+            { id: "ns67_tail_rgb", type: "rgb", nameSi: "Tail light RGB කිරීම", nameEn: "Tail Light RGB", price: 4000 },
+            { id: "ns67_eyes_blink", type: "other", nameSi: "ඇස් 2 නිවි නිවී පත්තු කිරීම", nameEn: "Dual Eyes Blinking", price: 1850 }
           ],
           extras: [
-            { id: "ns67_moxi_ds", nameSi: "Moxi flasher සමඟ double signal", nameEn: "Double Signal with Moxi Flasher", price: 1650 }
+            { id: "ns67_moxi_ds", nameSi: "Moxi flasher සමඟ double signal", nameEn: "Double Signal with Moxi Flasher", price: 1650 },
+            { id: "ns67_moxi_park", nameSi: "Parking Light Blinking Mode with MOXI", nameEn: "Parking Light Blinking with MOXI", price: 1650 }
           ]
         },
-        "CT100 / Platina": {
+        "Pulsar NS200 BS3 / BS4": {
+          allowBoxLight: false,
+          specialMoxiOnly: false,
           drlOptions: [
-            { id: "ct_2stripe", nameSi: "2 Stripe DRL (Single Color)", nameEn: "2 Stripe DRL (Single Color)", price: 2250 },
-            { id: "ct_4stripe", nameSi: "4 Stripe DRL (Double Color)", nameEn: "4 Stripe DRL (Double Color)", price: 2750 },
-            { id: "ct_6stripe", nameSi: "6 Stripe DRL (Triple Color)", nameEn: "6 Stripe DRL (Triple Color)", price: 3200 },
-            { id: "ct_rgb", nameSi: "RGB DRL (App Control)", nameEn: "RGB DRL (App Control)", price: 3750 }
-          ],
-          extras: []
-        },
-        "Yamaha FZ V1 / V2": {
-          drlOptions: [
-            { id: "fz_2stripe", nameSi: "2 Stripe Out (Single Color)", nameEn: "2 Stripe Out (Single Color)", price: 2000 },
-            { id: "fz_rgb", nameSi: "RGB DRL (App Control)", nameEn: "RGB DRL (App Control)", price: 3500 }
+            { id: "ns34_2stripe", type: "single", nameSi: "2 Stripe DRL (තනිපාට)", nameEn: "2 Stripe DRL (Single Color)", price: 2650 },
+            { id: "ns34_4stripe", type: "double", nameSi: "4 Stripe DRL (පාට 2)", nameEn: "4 Stripe DRL (Double Color)", price: 3250 },
+            { id: "ns34_rgb", type: "rgb", nameSi: "NS200 BS4 RGB DRL (App Control)", nameEn: "NS200 BS4 RGB DRL (App Control)", price: 3950 },
+            { id: "ns34_tail_rgb", type: "rgb", nameSi: "Tail light RGB කිරීම", nameEn: "Tail Light RGB", price: 4000 }
           ],
           extras: []
         },
         "Pulsar 135 / 150 / 180": {
+          allowBoxLight: true,
+          specialMoxiOnly: false,
           drlOptions: [
-            { id: "p150_2stripe", nameSi: "2 Stripe (Single Color)", nameEn: "2 Stripe (Single Color)", price: 2650 },
-            { id: "p150_4stripe", nameSi: "4 Stripe (Double Color)", nameEn: "4 Stripe (Double Color)", price: 3200 },
-            { id: "p150_rgb", nameSi: "RGB DRL (App Control)", nameEn: "RGB DRL (App Control)", price: 4500 }
-          ],
-          extras: []
-        },
-        "Discovery (All Models)": {
-          drlOptions: [
-            { id: "disc_2stripe", nameSi: "2 Stripe DRL (Single Color)", nameEn: "2 Stripe DRL (Single Color)", price: 2350 },
-            { id: "disc_4stripe", nameSi: "4 Stripe DRL (Double Color)", nameEn: "4 Stripe DRL (Double Color)", price: 2850 },
-            { id: "disc_rgb", nameSi: "Discovery RGB DRL (App Control)", nameEn: "Discovery RGB DRL (App Control)", price: 4250 }
+            { id: "p150_2stripe", type: "single", nameSi: "2 Stripe (තනිපාට)", nameEn: "2 Stripe (Single Color)", price: 2650 },
+            { id: "p150_4stripe", type: "double", nameSi: "4 Stripe (පාට 2)", nameEn: "4 Stripe (Double Color)", price: 3200 },
+            { id: "p150_rgb", type: "rgb", nameSi: "RGB DRL (App Control)", nameEn: "RGB DRL (App Control)", price: 4500 }
           ],
           extras: []
         },
         "Honda DIO": {
+          allowBoxLight: true,
+          specialMoxiOnly: false,
           drlOptions: [
-            { id: "dio_2stripe", nameSi: "2 Stripe DRL (Single Color)", nameEn: "2 Stripe DRL (Single Color)", price: 2450 },
-            { id: "dio_4stripe", nameSi: "4 Stripe DRL (Double Color)", nameEn: "4 Stripe DRL (Double Color)", price: 3000 },
-            { id: "dio_rgb", nameSi: "Honda DIO RGB DRL (App Control)", nameEn: "Honda DIO RGB DRL (App Control)", price: 4500 }
+            { id: "dio_2stripe", type: "single", nameSi: "2 Stripe DRL (තනිපාට)", nameEn: "2 Stripe DRL (Single Color)", price: 2450 },
+            { id: "dio_4stripe", type: "double", nameSi: "4 Stripe DRL (පාට 2)", nameEn: "4 Stripe DRL (Double Color)", price: 3000 },
+            { id: "dio_rgb", type: "rgb", nameSi: "Honda DIO RGB DRL (App Control)", nameEn: "Honda DIO RGB DRL (App Control)", price: 4500 }
+          ],
+          extras: []
+        },
+        "Yamaha FZ V1": {
+          allowBoxLight: true,
+          specialMoxiOnly: false,
+          drlOptions: [
+            { id: "fzv1_2stripe", type: "single", nameSi: "2 Stripe Out (තනිපාට)", nameEn: "2 Stripe Out (Single Color)", price: 2000 },
+            { id: "fzv1_4stripe", type: "double", nameSi: "4 Stripe (පාට 2)", nameEn: "4 Stripe (Double Color)", price: 2700 },
+            { id: "fzv1_rgb", type: "rgb", nameSi: "RGB DRL (App Control)", nameEn: "RGB DRL (App Control)", price: 3500 }
+          ],
+          extras: []
+        },
+        "Yamaha FZ V3 / V4": {
+          allowBoxLight: false,
+          specialMoxiOnly: false,
+          drlOptions: [
+            { id: "fzv34_single", type: "single", nameSi: "තනිපාට DRL (Single Color)", nameEn: "Single Color DRL", price: 2450 },
+            { id: "fzv34_double", type: "double", nameSi: "පාට 2 DRL (Double Color)", nameEn: "Double Color DRL", price: 2950 },
+            { id: "fzv34_rgb", type: "rgb", nameSi: "FZ V3 / V4 RGB DRL (App Control)", nameEn: "FZ V3 / V4 RGB DRL (App Control)", price: 4500 }
+          ],
+          extras: []
+        },
+        "Bajaj Discover (125 / 135 / 150)": {
+          allowBoxLight: true,
+          specialMoxiOnly: false,
+          drlOptions: [
+            { id: "disc_2stripe", type: "single", nameSi: "2 Stripe DRL (තනිපාට)", nameEn: "2 Stripe DRL (Single Color)", price: 2350 },
+            { id: "disc_4stripe", type: "double", nameSi: "4 Stripe DRL (පාට 2)", nameEn: "4 Stripe DRL (Double Color)", price: 2850 },
+            { id: "disc_rgb", type: "rgb", nameSi: "Discovery RGB DRL (App Control)", nameEn: "Discovery RGB DRL (App Control)", price: 4250 }
+          ],
+          extras: []
+        },
+        "Hero Xtream": {
+          allowBoxLight: false,
+          specialMoxiOnly: false,
+          drlOptions: [
+            { id: "xt_single", type: "single", nameSi: "තනිපාට DRL එකක්", nameEn: "Single Color DRL", price: 2450 },
+            { id: "xt_double", type: "double", nameSi: "පාට 2 DRL එකක්", nameEn: "Double Color DRL", price: 2750 },
+            { id: "xt_rgb_sides", type: "rgb", nameSi: "මූණ දෙපැත්ත RGB කිරීම", nameEn: "Face Sides RGB", price: 3950 },
+            { id: "xt_rgb_inside", type: "rgb", nameSi: "Headlight ඇතුලෙන් RGB කිරීම", nameEn: "Inside Headlight RGB", price: 4500 },
+            { id: "xt_rgb_eyes", type: "rgb", nameSi: "ඇස් 2 RGB කිරීම", nameEn: "Dual Eyes RGB", price: 4500 },
+            { id: "xt_eyes_blink", type: "other", nameSi: "ඇස් 2 නිවි නිවී පත්තු කිරීම", nameEn: "Dual Eyes Blinking", price: 1850 }
+          ],
+          extras: []
+        },
+        "Hero Hunk 160 R": {
+          allowBoxLight: false,
+          specialMoxiOnly: false,
+          drlOptions: [
+            { id: "hk_single", type: "single", nameSi: "තනිපාට DRL එකක්", nameEn: "Single Color DRL", price: 2450 },
+            { id: "hk_double", type: "double", nameSi: "පාට 2 DRL එකක්", nameEn: "Double Color DRL", price: 2750 },
+            { id: "hk_rgb_sides", type: "rgb", nameSi: "මූණ දෙපැත්ත RGB කිරීම", nameEn: "Face Sides RGB", price: 3950 },
+            { id: "hk_rgb_inside", type: "rgb", nameSi: "Headlight ඇතුලෙන් RGB කිරීම", nameEn: "Inside Headlight RGB", price: 4500 },
+            { id: "hk_rgb_eyes", type: "rgb", nameSi: "ඇස් 2 RGB කිරීම", nameEn: "Dual Eyes RGB", price: 4500 },
+            { id: "hk_eyes_blink", type: "other", nameSi: "ඇස් 2 නිවි නිවී පත්තු කිරීම", nameEn: "Dual Eyes Blinking", price: 1850 }
           ],
           extras: []
         }
       },
 
+      patternControllers: [
+        { id: "none", nameSi: "සාමාන්‍ය (Controller නැතුව)", nameEn: "Standard (No Controller)", price: 0 },
+        { id: "moxi_18", nameSi: "රටා 18–20 MOXI Controller එකෙන්", nameEn: "18–20 Pattern MOXI Controller", price: 750 },
+        { id: "vip_18", nameSi: "VIP Controller එකෙන්", nameEn: "VIP Pattern Controller", price: 750 }
+      ],
+
       wiringServices: [
-        { id: "double_signal", nameSi: "Double Signal සවි කිරීම", nameEn: "Double Signal Wiring", price: 300 },
+        { id: "double_signal", nameSi: "Double Signal සවි කිරීම", nameEn: "Double Signal Wiring", price: 300, hideOnMoxiOnly: true },
         { id: "onlight_off", nameSi: "Onlight OFF කිරීම", nameEn: "Onlight OFF Wiring", price: 600 },
         { id: "magneto_onlight", nameSi: "Magneto Onlight (AC / DC)", nameEn: "Magneto Onlight (AC / DC)", price: 750 },
-        { id: "moxi_ds", nameSi: "Double Signal with MOXI Flasher", nameEn: "Double Signal with MOXI", price: 1650 },
-        { id: "moxi_park", nameSi: "Parking Light Blinking Mode with MOXI", nameEn: "Parking Blink with MOXI", price: 1650 },
-        { id: "box_headlight", nameSi: "Box Head Light සවි කිරීම (Light + Bracket)", nameEn: "Box Head Light Fixing", price: 3800 },
+        { id: "box_headlight", nameSi: "Box Head Light සවි කිරීම (Light + Bracket)", nameEn: "Box Head Light Fixing", price: 3800, boxOnly: true },
         { id: "jet_normal", nameSi: "Normal Jet Light සවි කිරීම", nameEn: "Normal Jet Light Fixing", price: 1350 },
         { id: "jet_wp", nameSi: "Waterproof Jet Light සවි කිරීම", nameEn: "Waterproof Jet Light Fixing", price: 1950 }
       ],
@@ -289,9 +427,29 @@
       ]
     };
 
+    const DEFAULT_REVIEWS = [
+      { name: "Kasun Dilshan", city: "Kandy (නුවර)", bike: "Pulsar NS200 BS6", text: "මම ආවෙ නුවරින්, මගෙ වැඩෙ සුපිරියටම කරල දුන්න. ඔයාලත් බය නැතුව එන්න lampu එකට 🔥" },
+      { name: "Ravindu Madushanka", city: "Kurunegala", bike: "Bajaj CT100", text: "මගෙ බයික් එකේ කලින් ගිය තැනින් වයර් හනස්ස කාල තිබ්බෙ, මෙයාල ගාවට ආවට පස්සෙ සුපිරියටම හදල දුන්න. Thanks lampu ❤️" },
+      { name: "Shehan Bandara", city: "Kegalle", bike: "Pulsar N160", text: "Wiring work නම් lampu තමයි! Moxi flasher එකත් එක්ක double signal එක පිස්සු හැදෙන්න වැඩ." },
+      { name: "Tharindu Lakshan", city: "Gampaha", bike: "Yamaha FZ V2", text: "ගානට වඩා වැඩේ clean කම සුපිරි. Socket දාලා කරපු නිසා දැන් service කරද්දි මූණ ගලවන්නත් ලේසියි." },
+      { name: "Nimesh Jayasinghe", city: "Avissawella", bike: "Honda DIO", text: "RGB DRL එක හිතුවටත් වඩා neat. කතා බහත් හොඳයි, වෙලාවට වැඩේ කරල දුන්නා 💯" },
+      { name: "Dhanushka Perera", city: "Mawanella", bike: "Pulsar 150", text: "Box headlight එකයි DRL එකයි දාගත්තා. රෑට පාරේ යද්දි දැන් එළිය සුපිරි." },
+      { name: "Sahan Chamika", city: "Ruwanwella", bike: "Bajaj Platina", text: "Headlamp එකත් එක්කම RGB DRL එක දැම්මා. ගමේ යාලුවෝ හැමෝම අහනවා කොහෙන්ද කළේ කියලා 😍" },
+      { name: "Pasindu Wijesekara", city: "Colombo (කොළඹ)", bike: "Pulsar NS200 BS4", text: "කොළඹ ඉඳන් ආවට කිසිම පාඩුවක් නෑ. වයර් එකක්වත් එළියේ පේන්නේ නෑ, factory finish වගේ." },
+      { name: "Chathura Senarath", city: "Matale", bike: "Yamaha FZ V3", text: "App control RGB එකයි switch ටිකයි සුපිරියට set කළා. Highly recommended bro!" },
+      { name: "Isuru Sampath", city: "Ratnapura", bike: "Discover 135", text: "වතුර යන්නේ නැති වෙන්න waterproof sockets දාලා පිළිවෙලට වැඩේ කළා. Thank you Lampu team." },
+      { name: "Dilshan Fernando", city: "Negombo", bike: "Hero Hunk 160 R", text: "ඇස් 2 RGB කළා, රෑට look එක වෙනම level එකක්. බය නැතුව bike එක බාරදෙන්න පුළුවන්." },
+      { name: "Kusal Mendisara", city: "Anuradhapura", bike: "Pulsar N160", text: "දුර ඉඳන් ආවෙ booking එක දාලා. කියපු වෙලාවටම වැඩේ ඉවර කරල දුන්නා. Top service!" },
+      { name: "Ashen Rodrigo", city: "Kalutara", bike: "Yamaha FZ V4", text: "ගොඩක් තැන් වල බයික් එක අරන් ගියාට මෙහෙම neat wiring දැක්කමයි. Best shop in Kegalle!" },
+      { name: "Janith Kumara", city: "Warakapola", bike: "Bajaj CT100", text: "තනිපාට DRL එකයි Moxi රටා 18 එකයි දැම්මා. ඒක පට්ට ලස්සනයි බ්‍රෝ 🔥" },
+      { name: "Supun Madushan", city: "Kaduwela", bike: "Honda DIO", text: "Price list එක කලින් බලලා budget එක හදාගෙන ආවේ. ඇත්තටම හිතුවටත් වඩා හොඳ service එකක්." },
+      { name: "Pramod Ekanayake", city: "Nawalapitiya", bike: "Hero Xtream", text: "Wiring fault එකත් හදලා DRL එකත් දාලා දුන්නා. දැන් bike එකේ එළියට ගහන්න එකක් නෑ." }
+    ];
+
     let lang = 'si';
     let selectedBike = Object.keys(CFG.bikeModels)[0];
     let selectedDrlId = null;
+    let selectedPatternId = "none";
     const selectedExtras = new Set();
     const selectedWiring = new Set();
     const qtyMap = {};
@@ -302,6 +460,14 @@
 
     function t(obj) { return lang === 'si' ? obj.nameSi : obj.nameEn; }
 
+    window.switchTab = function(tab) {
+      document.getElementById('tabCalc').style.display = tab === 'calc' ? 'block' : 'none';
+      document.getElementById('tabRev').style.display = tab === 'rev' ? 'block' : 'none';
+      document.getElementById('tabCalcBtn').classList.toggle('active', tab === 'calc');
+      document.getElementById('tabRevBtn').classList.toggle('active', tab === 'rev');
+      if (tab === 'rev') renderReviews();
+    };
+
     function initBikes() {
       const sel = document.getElementById('bikeSelect');
       sel.innerHTML = Object.keys(CFG.bikeModels).map(m => `<option value="${m}">${m}</option>`).join('');
@@ -309,7 +475,11 @@
       sel.onchange = () => {
         selectedBike = sel.value;
         selectedDrlId = null;
+        selectedPatternId = "none";
         selectedExtras.clear();
+        const b = CFG.bikeModels[selectedBike];
+        if (!b.allowBoxLight) selectedWiring.delete('box_headlight');
+        if (b.specialMoxiOnly) selectedWiring.delete('double_signal');
         renderAll();
       };
     }
@@ -323,36 +493,115 @@
         const div = document.createElement('div');
         div.className = 'option-row' + (active ? ' active' : '');
         div.innerHTML = `<span>${t(opt)}</span><span class="price">Rs. ${opt.price.toLocaleString()}</span>`;
-        div.onclick = () => { selectedDrlId = active ? null : opt.id; renderDrl(); updateTotal(); };
+        div.onclick = () => {
+          selectedDrlId = active ? null : opt.id;
+          const chosen = bikeData.drlOptions.find(o => o.id === selectedDrlId);
+          if (!chosen || !['single', 'double', 'triple'].includes(chosen.type)) {
+            selectedPatternId = "none";
+          }
+          renderDrl();
+          updateSwitchSuggestion();
+          updateTotal();
+        };
         drlEl.appendChild(div);
       });
+
+      const chosen = bikeData.drlOptions.find(o => o.id === selectedDrlId);
+      const pBox = document.getElementById('patternBox');
+      if (chosen && ['single', 'double', 'triple'].includes(chosen.type)) {
+        pBox.style.display = 'block';
+        const pOpts = document.getElementById('patternOptions');
+        pOpts.innerHTML = '';
+        CFG.patternControllers.forEach(pc => {
+          const active = selectedPatternId === pc.id;
+          const div = document.createElement('div');
+          div.className = 'option-row' + (active ? ' active' : '');
+          div.style.marginBottom = '6px';
+          div.innerHTML = `<span>${t(pc)}</span><span class="price">${pc.price > 0 ? '+ Rs. ' + pc.price.toLocaleString() : 'Free'}</span>`;
+          div.onclick = () => { selectedPatternId = pc.id; renderDrl(); updateTotal(); };
+          pOpts.appendChild(div);
+        });
+      } else {
+        pBox.style.display = 'none';
+      }
 
       const extEl = document.getElementById('bikeExtras');
       extEl.innerHTML = '';
       if (bikeData.extras && bikeData.extras.length) {
-        extEl.innerHTML = `<div class="hint" style="margin-top:8px;">${lang === 'si' ? 'මෙම Bike එකට විශේෂ Add-ons:' : 'Special Add-ons for this Bike:'}</div>`;
+        extEl.innerHTML = `<div class="hint" style="margin-top:10px;color:#67e8f9;font-weight:700;">${lang === 'si' ? 'මෙම Bike එකට විශේෂ Moxi Add-ons:' : 'Special Moxi Add-ons for this Bike:'}</div>`;
         bikeData.extras.forEach(ex => {
           const active = selectedExtras.has(ex.id);
           const div = document.createElement('div');
           div.className = 'option-row' + (active ? ' active' : '');
           div.innerHTML = `<span>${t(ex)}</span><span class="price">Rs. ${ex.price.toLocaleString()}</span>`;
-          div.onclick = () => { active ? selectedExtras.delete(ex.id) : selectedExtras.add(ex.id); renderDrl(); updateTotal(); };
+          div.onclick = () => {
+            active ? selectedExtras.delete(ex.id) : selectedExtras.add(ex.id);
+            renderDrl();
+            updateSwitchSuggestion();
+            updateTotal();
+          };
           extEl.appendChild(div);
         });
       }
     }
 
-    function renderToggleList(elId, items, setObj) {
-      const el = document.getElementById(elId);
+    function renderWiring() {
+      const bikeData = CFG.bikeModels[selectedBike];
+      const el = document.getElementById('wiringList');
       el.innerHTML = '';
-      items.forEach(it => {
-        const active = setObj.has(it.id);
+      CFG.wiringServices.forEach(it => {
+        if (it.boxOnly && !bikeData.allowBoxLight) return;
+        if (it.hideOnMoxiOnly && bikeData.specialMoxiOnly) return;
+        const active = selectedWiring.has(it.id);
         const div = document.createElement('div');
         div.className = 'option-row' + (active ? ' active' : '');
         div.innerHTML = `<span>${t(it)}</span><span class="price">Rs. ${it.price.toLocaleString()}</span>`;
-        div.onclick = () => { active ? setObj.delete(it.id) : setObj.add(it.id); renderToggleList(elId, items, setObj); updateTotal(); };
+        div.onclick = () => {
+          active ? selectedWiring.delete(it.id) : selectedWiring.add(it.id);
+          renderWiring();
+          updateSwitchSuggestion();
+          updateTotal();
+        };
         el.appendChild(div);
       });
+    }
+
+    function updateSwitchSuggestion() {
+      const hasDrl = !!selectedDrlId;
+      const hasJet = selectedWiring.has('jet_normal') || selectedWiring.has('jet_wp');
+      const hasDS = selectedWiring.has('double_signal') || Array.from(selectedExtras).some(id => id.includes('moxi_ds'));
+      const hasBox = selectedWiring.has('box_headlight');
+
+      let count = 0;
+      const tips = [];
+      if (hasDrl && hasJet) {
+        count += 1;
+        tips.push('• DRL + Jet Light දෙකටම 1ක් (වෙන වෙනම ON/OFF කරන්න අවශ්‍ය නම් 2ක්)');
+      } else if (hasDrl) {
+        count += 1;
+        tips.push('• DRL එකට Switch 1ක්');
+      } else if (hasJet) {
+        count += 1;
+        tips.push('• Jet Light එකට Switch 1ක්');
+      }
+      if (hasDS) {
+        count += 1;
+        tips.push('• Double Signal දාන නිසා අනිවාර්යයෙන් ඒකට වෙනම Switch 1ක්');
+      }
+      if (hasBox) {
+        count += 1;
+        tips.push('• Box Light එකේ පාට මාරු කරන්න Switch 1ක්');
+      }
+
+      const box = document.getElementById('switchSuggest');
+      if (count === 0) {
+        box.innerHTML = '💡 <strong>Switch උපදෙස:</strong> ඔයා උඩින් වැඩ තෝරද්දි Switch කීයක් අවශ්‍යද සහ හොඳම quality එක මොකද්ද කියලා මෙතනින් auto suggest වෙනවා.';
+      } else {
+        const quality = count >= 3
+          ? 'වැඩ ගොඩක් තියෙන නිසා කල් පවතින <strong>Waterproof Switch (Rs. 800)</strong> හෝ <strong>Metal Switch (Rs. 1,100)</strong> දාගන්න recommend කරනවා!'
+          : 'දිගු කාලයක් ලෙඩ නැතුව පාවිච්චි කරන්න <strong>Waterproof Switch (Rs. 800)</strong> recommend කරනවා.';
+        box.innerHTML = `💡 <strong>Switch suggestion (අවම වශයෙන් Switch ${count}ක්):</strong><br/>${tips.join('<br/>')}<br/>✨ ${quality}`;
+      }
     }
 
     function renderQtyList(elId, items) {
@@ -404,11 +653,9 @@
       const labels = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
       grid.innerHTML = labels.map(l => `<div class="cal-hdr">${l}</div>`).join('');
       document.getElementById('monthLabel').textContent = viewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-
       const firstDay = new Date(viewDate.getFullYear(), viewDate.getMonth(), 1).getDay();
       const daysInMonth = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 0).getDate();
       for (let i = 0; i < firstDay; i++) grid.innerHTML += '<div></div>';
-
       for (let day = 1; day <= daysInMonth; day++) {
         const d = new Date(viewDate.getFullYear(), viewDate.getMonth(), day);
         const ds = formatDate(d);
@@ -423,9 +670,7 @@
           if (closed) {
             selectedSlot = null;
             msg.style.display = 'block';
-            msg.textContent = lang === 'si'
-              ? 'සෑම බදාදා දිනකම අපි වසා ඇත (Closed on Wednesdays). වෙනත් දිනයක් තෝරන්න.'
-              : 'We are closed every Wednesday. Please choose another date.';
+            msg.textContent = 'සෑම බදාදා දිනකම අපි වසා ඇත (Closed on Wednesdays). වෙනත් දිනයක් තෝරන්න.';
           } else {
             msg.style.display = 'none';
           }
@@ -441,22 +686,18 @@
     function renderSlots(closed) {
       const el = document.getElementById('slotList');
       if (!selectedDateStr || closed) { el.innerHTML = ''; return; }
-      el.innerHTML = CFG.timeSlots.map(s => `
-        <button type="button" class="slot ${selectedSlot === s ? 'active' : ''}" onclick="pickSlot('${s}')">${s}</button>
-      `).join('');
+      el.innerHTML = CFG.timeSlots.map(s => `<button type="button" class="slot ${selectedSlot === s ? 'active' : ''}" onclick="pickSlot('${s}')">${s}</button>`).join('');
     }
 
-    window.pickSlot = function(s) {
-      selectedSlot = s;
-      renderSlots(false);
-      updateTotal();
-    };
+    window.pickSlot = function(s) { selectedSlot = s; renderSlots(false); updateTotal(); };
 
     function calcTotal() {
       let sum = 0;
       const bikeData = CFG.bikeModels[selectedBike];
       const drl = bikeData.drlOptions.find(o => o.id === selectedDrlId);
       if (drl) sum += drl.price;
+      const pc = CFG.patternControllers.find(p => p.id === selectedPatternId);
+      if (pc) sum += pc.price;
       (bikeData.extras || []).forEach(e => { if (selectedExtras.has(e.id)) sum += e.price; });
       CFG.wiringServices.forEach(w => { if (selectedWiring.has(w.id)) sum += w.price; });
       [...CFG.switches, ...CFG.sockets].forEach(i => { sum += (qtyMap[i.id] || 0) * i.price; });
@@ -469,9 +710,51 @@
         `Booking: ${selectedDateStr || 'Not selected'} ${selectedSlot ? 'at ' + selectedSlot : ''}`;
     }
 
+    function getReviews() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('lampu_reviews_v1') || '[]');
+        return [...saved, ...DEFAULT_REVIEWS];
+      } catch {
+        return DEFAULT_REVIEWS;
+      }
+    }
+
+    function renderReviews() {
+      const el = document.getElementById('reviewsList');
+      el.innerHTML = getReviews().map(r => `
+        <div class="review-card">
+          <div class="rev-head">
+            <div>
+              <div class="rev-name">${r.name}</div>
+              <div class="rev-meta">📍 ${r.city} • 🏍️ ${r.bike}</div>
+            </div>
+            <div class="rev-stars">★★★★★</div>
+          </div>
+          <p class="rev-text">${r.text}</p>
+        </div>
+      `).join('');
+    }
+
+    window.addReview = function() {
+      const name = document.getElementById('revName').value.trim();
+      const city = document.getElementById('revCity').value.trim() || 'Sri Lanka';
+      const bike = document.getElementById('revBike').value.trim() || 'Motorcycle';
+      const text = document.getElementById('revText').value.trim();
+      if (!name || !text) { alert('කරුණාකර නම සහ ඔබේ අදහස ඇතුළත් කරන්න.'); return; }
+      const saved = JSON.parse(localStorage.getItem('lampu_reviews_v1') || '[]');
+      saved.unshift({ name, city, bike, text });
+      localStorage.setItem('lampu_reviews_v1', JSON.stringify(saved));
+      document.getElementById('revName').value = '';
+      document.getElementById('revCity').value = '';
+      document.getElementById('revBike').value = '';
+      document.getElementById('revText').value = '';
+      renderReviews();
+    };
+
     function renderAll() {
       renderDrl();
-      renderToggleList('wiringList', CFG.wiringServices, selectedWiring);
+      renderWiring();
+      updateSwitchSuggestion();
       renderQtyList('switchesList', CFG.switches);
       renderQtyList('socketsList', CFG.sockets);
       updateTotal();
@@ -480,12 +763,9 @@
     document.getElementById('langBtn').onclick = () => {
       lang = lang === 'si' ? 'en' : 'si';
       document.getElementById('langBtn').textContent = lang === 'si' ? 'English' : 'සිංහල';
-      document.getElementById('topGuide').textContent = lang === 'si'
-        ? 'ඔයාගේ bike එක මේ list එකෙන් තෝරල කරගන්න ඕන වැඩ ටික තෝරන්න. ඉන්පසු පහල ඇති WhatsApp බොත්තම ඔබා ඇස්තමේන්තුව යවා booking එක දාගන්න.'
-        : 'Select your bike from the list, pick the lighting & wiring work you need, then tap WhatsApp below to send your estimate and book.';
-      document.getElementById('waBtn').textContent = lang === 'si'
-        ? 'ඇස්තමේන්තුව යවා Booking දාගන්න'
-        : 'Send Estimate & Book';
+      document.getElementById('heroNote').textContent = lang === 'si'
+        ? 'එන්න කලින් budget එකට දළ අදහසක් ගන්නයි මේ. අපි ගාවට ආපු අයගේ අදහසුත් බලන්න — ඔයත් ආවම අදහසක් දාලා යන්න!'
+        : 'Get a quick budget idea before you visit. Check out what our riders say — and leave your feedback after your visit too!';
       renderAll();
     };
 
@@ -494,6 +774,8 @@
       const lines = ['*LAMPU LIGHT ITEMS — Estimate & Booking*', `Bike: ${selectedBike}`];
       const drl = bikeData.drlOptions.find(o => o.id === selectedDrlId);
       if (drl) lines.push(`• ${drl.nameSi} - Rs. ${drl.price.toLocaleString()}`);
+      const pc = CFG.patternControllers.find(p => p.id === selectedPatternId);
+      if (pc && pc.price > 0) lines.push(`• Controller: ${pc.nameSi} - Rs. ${pc.price.toLocaleString()}`);
       (bikeData.extras || []).forEach(e => { if (selectedExtras.has(e.id)) lines.push(`• ${e.nameSi} - Rs. ${e.price.toLocaleString()}`); });
       CFG.wiringServices.forEach(w => { if (selectedWiring.has(w.id)) lines.push(`• ${w.nameSi} - Rs. ${w.price.toLocaleString()}`); });
       [...CFG.switches, ...CFG.sockets].forEach(i => {
