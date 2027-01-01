@@ -162,6 +162,11 @@
 
   <script>
     const CFG = window.LAMPU_SHOP_CONFIG;
+    if (!CFG) {
+      document.body.innerHTML = '<div style="padding:24px;color:#fff;font-family:system-ui;"><h2>prices.js file එක load වුණේ නෑ</h2><p>කරුණාකර <strong>index.html</strong> සහ <strong>prices.js</strong> එකම folder එකේ තියෙනවද කියලා බලන්න (filename එක <code>prices_2.js</code> නෙවෙයි <code>prices.js</code> වෙන්න ඕන).</p></div>';
+      throw new Error('LAMPU_SHOP_CONFIG missing');
+    }
+
     let lang = 'si';
     let selectedBike = Object.keys(CFG.bikeModels)[0];
     let selectedDrlId = null;
@@ -375,8 +380,7 @@
       });
       lines.push(`*Estimated Total: Rs. ${calcTotal().toLocaleString()}*`);
       if (selectedDateStr) lines.push(`Preferred Date: ${selectedDateStr} (${selectedSlot || 'Any time'})`);
-      window.open(`https://wa.me/94${CFG.phone.slice(1)}?text=` + encodeURIComponent(lines.join('
-')), '_blank');
+      window.open(`https://wa.me/94${CFG.phone.slice(1)}?text=` + encodeURIComponent(lines.join('\n')), '_blank');
     };
 
     initBikes();
