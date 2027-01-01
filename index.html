@@ -76,14 +76,14 @@
     .option-row:hover { border-color: rgba(0,229,255,0.45); }
     .option-row.active { border-color: var(--accent); background: rgba(0,229,255,0.13); }
     .price { color: var(--accent); font-weight: 800; white-space: nowrap; }
-    .sub-box {
-      margin: 10px 0 4px; padding: 12px; border-radius: 12px;
-      background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.45);
+    .inline-pattern-box {
+      margin: -2px 0 10px 0; padding: 12px; border-radius: 12px;
+      background: rgba(245,158,11,0.11); border: 1px solid rgba(245,158,11,0.48);
     }
     .suggest-box {
-      margin-top: 10px; padding: 11px 13px; border-radius: 12px;
+      margin-top: 10px; padding: 12px 14px; border-radius: 12px;
       background: rgba(0,229,255,0.09); border: 1px solid rgba(0,229,255,0.38);
-      font-size: 0.88rem; line-height: 1.5; color: #e0f2fe;
+      font-size: 0.9rem; line-height: 1.65; color: #e0f2fe;
     }
     .qty-box { display: flex; align-items: center; gap: 6px; }
     .qty-btn {
@@ -169,15 +169,6 @@
       <div class="card">
         <h2 id="lblDrl">2. ඔබේ Bike එකට අදාල DRL / Lighting System (එකක් තෝරන්න)</h2>
         <div id="drlList"></div>
-        <div id="patternBox" class="sub-box" style="display:none;">
-          <div style="font-weight:800;color:#fde68a;margin-bottom:6px;" id="patternTitle">
-            💡 Circuit Option (VIP Circuit Included)
-          </div>
-          <div class="hint" style="color:#fef3c7;margin-bottom:8px;" id="patternHint">
-            මේ මිල ගණන් වලට VIP circuit එක ඇතුළත්. ඔයාට MOXI වලට upgrade කරනවා නම් රු. 750ක් add වෙනවා.
-          </div>
-          <div id="patternOptions"></div>
-        </div>
         <div id="bikeExtras"></div>
       </div>
 
@@ -428,23 +419,24 @@
       ]
     };
 
+    // Mostly Sinhala realistic reviews + a few English ones
     const DEFAULT_REVIEWS = [
-      { name: "Kasun Dilshan", city: "Kandy", bike: "Pulsar NS200 BS6", text: "Came all the way from Kandy for the DRL and Moxi double signal setup. Super clean wiring and no mess inside the headlight assembly. Worth the trip." },
-      { name: "Ravindu Madushanka", city: "Kurunegala", bike: "Bajaj CT100", text: "කලින් තැනකින් දාපු wiring එක ගොඩක් අවුල් වෙලා තිබුණේ. මෙතනින් සම්පූර්ණ wiring එක පිළිවෙලට හදලා socket දාලා දුන්නා. Definitely recommended." },
-      { name: "Shehan Bandara", city: "Kegalle", bike: "Pulsar N160", text: "Very professional work. They know the exact N160 wiring layout and fitted the Moxi flasher without cutting the original harness." },
-      { name: "Tharindu Lakshan", city: "Gampaha", bike: "Yamaha FZ V2", text: "Socket දාලා වැඩේ කරපු නිසා service කරද්දි headlight මූණ ගලවන්න හරිම ලේසියි. Finish එකත් neat." },
-      { name: "Nimesh Jayasinghe", city: "Avissawella", bike: "Honda DIO", text: "RGB DRL installation was done neatly and on time. Good communication and fair pricing for the quality of work." },
-      { name: "Dhanushka Perera", city: "Mawanella", bike: "Pulsar 150", text: "Box headlight එකයි DRL එකයි දාගත්තා. රෑට visibility එක ගොඩක් හොඳයි. වැඩේ පිළිවෙලයි." },
-      { name: "Sahan Chamika", city: "Ruwanwella", bike: "Bajaj Platina", text: "Fitted the headlamp with RGB DRL combo. Clean finishing and proper soldering work. Happy with the service." },
-      { name: "Pasindu Wijesekara", city: "Colombo", bike: "Pulsar NS200 BS4", text: "Drove from Colombo after booking a slot. They started on time and delivered a neat, factory-like finish. Zero loose wires." },
-      { name: "Chathura Senarath", city: "Matale", bike: "Yamaha FZ V3", text: "App control RGB එකයි waterproof switches ටිකයි හරියටම set කළා. කාලයක් ලෙඩ නැතුව පාවිච්චි කරන්න පුළුවන්." },
-      { name: "Isuru Sampath", city: "Ratnapura", bike: "Discover 135", text: "Proper insulation, waterproof sockets, and neat cable routing. Hard to find shops that take this much care with bike electricals." },
-      { name: "Dilshan Fernando", city: "Negombo", bike: "Hero Hunk 160 R", text: "Dual eyes RGB setup එක හිතුවටත් වඩා neat. Staff එකත් friendly, වැඩේ ගැන හොඳට explain කරනවා." },
-      { name: "Kusal Mendisara", city: "Anuradhapura", bike: "Pulsar N160", text: "Booked ahead since I was coming from far. Everything was ready and finished right on schedule. Great service." },
-      { name: "Ashen Rodrigo", city: "Kalutara", bike: "Yamaha FZ V4", text: "Reliable electrical work. They didn't rush the job and tested every switch and connection properly before handing over the bike." },
-      { name: "Janith Kumara", city: "Warakapola", bike: "Bajaj CT100", text: "Single color DRL එකයි MOXI upgrade එකයි දැම්මා. Smooth patterns, clean wiring. ගානට වටින වැඩක්." },
-      { name: "Supun Madushan", city: "Kaduwela", bike: "Honda DIO", text: "The online estimator gave me a clear budget before visiting. Final output and workmanship exceeded my expectations." },
-      { name: "Pramod Ekanayake", city: "Nawalapitiya", bike: "Hero Xtream", text: "Wiring fault එක හදලා DRL එකත් දාලා දුන්නා. දැන් කිසිම අවුලක් නෑ, reliable shop එකක්." }
+      { name: "Kasun Dilshan", city: "නුවර (Kandy)", bike: "Pulsar NS200 BS6", text: "මම නුවර ඉඳන් ආවෙ booking එක දාලා. කියපු වෙලාවටම වැඩේ පටන් අරන් neat විදියට wiring එක කරලා දුන්නා. Original wire කැපුවේ නැති එක ගොඩක් වටිනවා." },
+      { name: "Ravindu Madushanka", city: "කුරුණෑගල", bike: "Bajaj CT100", text: "කලින් තැනකින් දාපු wiring එක ගොඩක් අවුල් වෙලා තිබුණේ. මෙතනින් සම්පූර්ණ wiring එක පිළිවෙලට හදලා socket දාලා දුන්නා. Service එක හොඳයි." },
+      { name: "Shehan Bandara", city: "කෑගල්ල", bike: "Pulsar N160", text: "Very professional work. They know the exact N160 wiring layout and fitted the Moxi flasher cleanly without cutting the original harness." },
+      { name: "Tharindu Lakshan", city: "ගම්පහ", bike: "Yamaha FZ V2", text: "Socket දාලා වැඩේ කරපු නිසා service කරද්දි headlight මූණ ගලවන්න හරිම ලේසියි. Finish එකත් හොඳටම neat." },
+      { name: "Nimesh Jayasinghe", city: "අවිස්සාවේල්ල", bike: "Honda DIO", text: "RGB DRL එක හරියටම set කරලා දුන්නා. වැඩේ ගැන හොඳට explain කරනවා, ගානට වටින පිළිවෙල සේවාවක්." },
+      { name: "Dhanushka Perera", city: "මාවනැල්ල", bike: "Pulsar 150", text: "Box headlight එකයි DRL එකයි දාගත්තා. රෑට visibility එක ගොඩක් හොඳයි. කල්පැවැත්මට waterproof switch ම දාලා දුන්නා." },
+      { name: "Sahan Chamika", city: "රුවන්වැල්ල", bike: "Bajaj Platina", text: "Headlamp එකත් එක්කම RGB DRL එක දැම්මා. Soldering එහෙම පිළිවෙලට කරලා තියෙනවා, වයර් එළියේ පේන්නේ නෑ." },
+      { name: "Pasindu Wijesekara", city: "කොළඹ (Colombo)", bike: "Pulsar NS200 BS4", text: "Came from Colombo after seeing their work online. Zero loose wires, proper insulation, and finished right on time." },
+      { name: "Chathura Senarath", city: "මාතලේ", bike: "Yamaha FZ V3", text: "App control RGB එකයි switch ටිකයි හරියටම set කළා. කාලයක් ලෙඩ නැතුව පාවිච්චි කරන්න පුළුවන් විදියට කරනවා." },
+      { name: "Isuru Sampath", city: "රත්නපුර", bike: "Discover 135", text: "වතුර යන්නේ නැති වෙන්න sockets දාලා පිළිවෙලට වැඩේ කළා. දුර ඉඳන් ආවට කිසිම පාඩුවක් නෑ." },
+      { name: "Dilshan Fernando", city: "මීගමුව", bike: "Hero Hunk 160 R", text: "ඇස් 2 RGB කළා, වැඩේ හිතුවටත් වඩා neat. කතාබහත් හොඳයි, බය නැතුව bike එක බාරදෙන්න පුළුවන්." },
+      { name: "Kusal Mendisara", city: "අනුරාධපුර", bike: "Pulsar N160", text: "Booked ahead since I was coming from far. Everything was ready and completed on schedule. Great electrical workmanship." },
+      { name: "Ashen Rodrigo", city: "කළුතර", bike: "Yamaha FZ V4", text: "හදිස්සියට වැඩේ කරන්නේ නැතුව හැම switch එකක්ම, connection එකක්ම check කරලා තමයි දුන්නේ. Reliable shop එකක්." },
+      { name: "Janith Kumara", city: "වරකාපොල", bike: "Bajaj CT100", text: "තනිපාට DRL එකයි MOXI upgrade එකයි දැම්මා. රටා ටික smooth වැඩ. ගානට වටින වැඩක්." },
+      { name: "Supun Madushan", city: "කඩුවෙල", bike: "Honda DIO", text: "The online estimator gave me a clear budget before visiting. Neat finishing and honest pricing." },
+      { name: "Pramod Ekanayake", city: "නාවලපිටිය", bike: "Hero Xtream", text: "Wiring fault එකත් හදලා DRL එකත් දාලා දුන්නා. දැන් කිසිම අවුලක් නෑ, හොඳටම වැඩ." }
     ];
 
     let lang = 'si';
@@ -489,6 +481,7 @@
       const bikeData = CFG.bikeModels[selectedBike];
       const drlEl = document.getElementById('drlList');
       drlEl.innerHTML = '';
+
       bikeData.drlOptions.forEach(opt => {
         const active = selectedDrlId === opt.id;
         const div = document.createElement('div');
@@ -505,26 +498,36 @@
           updateTotal();
         };
         drlEl.appendChild(div);
-      });
 
-      const chosen = bikeData.drlOptions.find(o => o.id === selectedDrlId);
-      const pBox = document.getElementById('patternBox');
-      if (chosen && ['single', 'double', 'triple'].includes(chosen.type)) {
-        pBox.style.display = 'block';
-        const pOpts = document.getElementById('patternOptions');
-        pOpts.innerHTML = '';
-        CFG.patternControllers.forEach(pc => {
-          const active = selectedPatternId === pc.id;
-          const div = document.createElement('div');
-          div.className = 'option-row' + (active ? ' active' : '');
-          div.style.marginBottom = '6px';
-          div.innerHTML = `<span>${t(pc)}</span><span class="price">${pc.price > 0 ? '+ Rs. ' + pc.price.toLocaleString() : (lang === 'si' ? 'ඇතුළත්' : 'Included')}</span>`;
-          div.onclick = () => { selectedPatternId = pc.id; renderDrl(); updateTotal(); };
-          pOpts.appendChild(div);
-        });
-      } else {
-        pBox.style.display = 'none';
-      }
+        // Render MOXI / VIP Circuit box directly underneath the selected DRL
+        if (active && ['single', 'double', 'triple'].includes(opt.type)) {
+          const pBox = document.createElement('div');
+          pBox.className = 'inline-pattern-box';
+          pBox.innerHTML = `
+            <div style="font-weight:800;color:#fde68a;margin-bottom:4px;">
+              ${lang === 'si' ? '💡 Circuit Option (VIP Circuit මිලට ඇතුළත්)' : '💡 Circuit Option (VIP Circuit Included)'}
+            </div>
+            <div class="hint" style="color:#fef3c7;margin-bottom:8px;">
+              ${lang === 'si' ? 'MOXI (රටා 18–20) වලට upgrade කරනවා නම් රු. 750ක් add වෙනවා.' : 'Upgrade to MOXI (18–20 patterns) for +Rs. 750.'}
+            </div>
+          `;
+          CFG.patternControllers.forEach(pc => {
+            const pActive = selectedPatternId === pc.id;
+            const pDiv = document.createElement('div');
+            pDiv.className = 'option-row' + (pActive ? ' active' : '');
+            pDiv.style.marginBottom = '6px';
+            pDiv.innerHTML = `<span>${t(pc)}</span><span class="price">${pc.price > 0 ? '+ Rs. ' + pc.price.toLocaleString() : (lang === 'si' ? 'ඇතුළත්' : 'Included')}</span>`;
+            pDiv.onclick = (e) => {
+              e.stopPropagation();
+              selectedPatternId = pc.id;
+              renderDrl();
+              updateTotal();
+            };
+            pBox.appendChild(pDiv);
+          });
+          drlEl.appendChild(pBox);
+        }
+      });
 
       const extEl = document.getElementById('bikeExtras');
       extEl.innerHTML = '';
@@ -573,24 +576,24 @@
       const hasDS = selectedWiring.has('double_signal') || Array.from(selectedExtras).some(id => id.includes('moxi_ds'));
       const hasBox = selectedWiring.has('box_headlight');
 
-      let count = 0;
-      const parts = [];
-      if (hasDrl && hasJet) { count += 1; parts.push('DRL+Jet: 1 (වෙනම නම් 2)'); }
-      else if (hasDrl) { count += 1; parts.push('DRL: 1'); }
-      else if (hasJet) { count += 1; parts.push('Jet Light: 1'); }
-      if (hasDS) { count += 1; parts.push('Double Signal: 1'); }
-      if (hasBox) { count += 1; parts.push('Box Light Color: 1'); }
+      const lines = [];
+      let total = 0;
+      if (hasDrl) { total += 1; lines.push('- DRL එකට - 01ක්'); }
+      if (hasDS) { total += 1; lines.push('- Double signal එකට - 01ක්'); }
+      if (hasJet) { total += 1; lines.push('- Jet light එකට - 01ක්'); }
+      if (hasBox) { total += 1; lines.push('- Box light එකේ පාට මාරු කරන්න - 01ක්'); }
 
       const box = document.getElementById('switchSuggest');
-      if (count === 0) {
-        box.innerHTML = lang === 'si'
-          ? '💡 වැඩ select කරද්දි අවශ්‍ය Switch ගාන මෙතන පෙන්වනවා.'
-          : '💡 Required switches will be suggested here as you select items.';
+      if (total === 0) {
+        box.innerHTML = '💡 වැඩ select කරද්දි තෝරගත්ත වැඩ ටිකට යන switch ගණන මෙතන පෙන්වනවා.';
       } else {
-        const rec = count >= 3 ? 'Waterproof / Metal Switch' : 'Waterproof Switch';
-        box.innerHTML = lang === 'si'
-          ? `💡 <strong>Suggested: Switch ${count}ක්</strong> (${parts.join(' • ')}) — Recommend: <strong>${rec}</strong>`
-          : `💡 <strong>Suggested: ${count} switch(es)</strong> (${parts.join(' • ')}) — Recommended: <strong>${rec}</strong>`;
+        let extraNote = '';
+        if (hasDrl && hasJet) {
+          extraNote = `<br/><br/>අවශ්‍ය නම් DRL + Jet light 2ටම එකක් දාන්න පුළුවන්<br/>එතකොට ඔයාට ඔක්කොම switch <strong>${total}ක් හෝ ${total - 1}ක්</strong> තමයි යන්නෙ`;
+        } else {
+          extraNote = `<br/><br/>එතකොට ඔයාට ඔක්කොම switch <strong>${total}ක්</strong> තමයි යන්නෙ`;
+        }
+        box.innerHTML = `<strong>තෝරගත්ත වැඩ ටිකට යන switch ගණන</strong><br/>${lines.join('<br/>')}${extraNote}<br/><br/>✅ waterproof වලින් ම දාගන්නව නම් කල්පැවැත්ම සුපිරි`;
       }
     }
 
@@ -702,7 +705,7 @@
 
     function getReviews() {
       try {
-        const saved = JSON.parse(localStorage.getItem('lampu_reviews_v2') || '[]');
+        const saved = JSON.parse(localStorage.getItem('lampu_reviews_v3') || '[]');
         return [...saved, ...DEFAULT_REVIEWS];
       } catch {
         return DEFAULT_REVIEWS;
@@ -731,9 +734,9 @@
       const bike = document.getElementById('revBike').value.trim() || 'Motorcycle';
       const text = document.getElementById('revText').value.trim();
       if (!name || !text) { alert('කරුණාකර නම සහ ඔබේ අදහස ඇතුළත් කරන්න.'); return; }
-      const saved = JSON.parse(localStorage.getItem('lampu_reviews_v2') || '[]');
+      const saved = JSON.parse(localStorage.getItem('lampu_reviews_v3') || '[]');
       saved.unshift({ name, city, bike, text });
-      localStorage.setItem('lampu_reviews_v2', JSON.stringify(saved));
+      localStorage.setItem('lampu_reviews_v3', JSON.stringify(saved));
       document.getElementById('revName').value = '';
       document.getElementById('revCity').value = '';
       document.getElementById('revBike').value = '';
@@ -756,9 +759,6 @@
       document.getElementById('heroNote').innerHTML = lang === 'si'
         ? 'එන්න කලින් budget එක අදහසක් — ඔයාට ඕනි වැඩ ටික select කරන්න<span class="hero-sub">ආපු අයගේ අදහසුත් බලන්න, ඔයාගේ අදහසත් දාලා යන්න.</span>'
         : 'Get a quick budget idea before you visit — select the work you need.<span class="hero-sub">Check customer reviews and share your experience after your visit.</span>';
-      document.getElementById('patternHint').textContent = lang === 'si'
-        ? 'මේ මිල ගණන් වලට VIP circuit එක ඇතුළත්. ඔයාට MOXI වලට upgrade කරනවා නම් රු. 750ක් add වෙනවා.'
-        : 'VIP circuit is included in these prices. Upgrade to MOXI (18–20 patterns) for +Rs. 750.';
       renderAll();
     };
 
