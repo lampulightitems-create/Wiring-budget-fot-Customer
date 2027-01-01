@@ -3,263 +3,385 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LAMPU LIGHT ITEMS — Cost Estimator</title>
+  <title>LAMPU LIGHT ITEMS — Estimate & Booking</title>
   <script src="prices.js"></script>
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: rgba(20, 25, 36, 0.9);
+      --bg: #080b11;
+      --card: #121826;
       --accent: #00e5ff;
       --accent2: #ff3d81;
+      --green: #22c55e;
+      --red: #ef4444;
       --text: #f3f6fc;
       --muted: #9aa4b2;
-      --border: rgba(255, 255, 255, 0.1);
+      --border: rgba(255,255,255,0.12);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      margin: 0;
-      color: var(--text);
+      margin: 0; color: var(--text); padding: 14px; padding-bottom: 105px;
       background:
-        radial-gradient(circle at top right, rgba(0,229,255,0.18), transparent 45%),
-        radial-gradient(circle at bottom left, rgba(255,61,129,0.16), transparent 45%),
+        radial-gradient(circle at top right, rgba(0,229,255,0.16), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(255,61,129,0.14), transparent 45%),
         var(--bg);
-      min-height: 100vh;
-      padding: 16px;
     }
-    .container { max-width: 780px; margin: 0 auto 90px; }
-    .header {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
-      margin-bottom: 16px;
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .banner {
+      background: linear-gradient(135deg, rgba(0,229,255,0.14), rgba(255,61,129,0.12));
+      border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px;
     }
-    .brand h1 { margin: 0; font-size: 1.3rem; letter-spacing: 0.5px; color: var(--accent); }
-    .brand p { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    h1 { margin: 0; font-size: 1.3rem; color: var(--accent); }
+    .guide { margin: 8px 0 0; font-size: 0.92rem; line-height: 1.5; color: #e2e8f0; }
     .lang-btn {
-      background: rgba(0,229,255,0.12); color: var(--accent); border: 1px solid var(--accent);
-      padding: 8px 12px; border-radius: 10px; font-weight: 600; cursor: pointer;
+      background: #0f172a; color: var(--accent); border: 1px solid var(--accent);
+      padding: 7px 12px; border-radius: 10px; font-weight: 700; cursor: pointer;
     }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 16px; margin-bottom: 14px;
+      padding: 15px; margin-bottom: 14px;
     }
-    .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: #fff; }
-    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 560px) { .input-row { grid-template-columns: 1fr; } }
-    input[type="text"] {
-      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: #0f141e; color: var(--text); font-size: 0.95rem;
+    .card h2 { margin: 0 0 10px; font-size: 1.05rem; color: #fff; }
+    .hint { font-size: 0.84rem; color: var(--muted); margin: 0 0 10px; line-height: 1.45; }
+    select {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--accent);
+      background: #0b101b; color: #fff; font-size: 0.98rem; font-weight: 600;
     }
-    .item {
+    .option-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
       background: rgba(255,255,255,0.03); margin-bottom: 8px; cursor: pointer;
     }
-    .item.selected { border-color: var(--accent); background: rgba(0,229,255,0.1); }
-    .item-left { display: flex; align-items: center; gap: 10px; }
-    .item-left input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
-    .item-name { font-size: 0.95rem; font-weight: 500; }
-    .item-note { font-size: 0.78rem; color: var(--muted); }
-    .price { font-weight: 700; color: var(--accent); white-space: nowrap; }
+    .option-row.active { border-color: var(--accent); background: rgba(0,229,255,0.12); }
+    .price { color: var(--accent); font-weight: 700; white-space: nowrap; }
     .qty-box { display: flex; align-items: center; gap: 6px; }
     .qty-btn {
       width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
-      background: #141b28; color: var(--text); font-size: 1rem; font-weight: 700; cursor: pointer;
+      background: #1e293b; color: #fff; font-weight: 700; cursor: pointer;
     }
     .qty-val { min-width: 24px; text-align: center; font-weight: 700; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 8px; }
+    .cal-hdr { text-align: center; font-size: 0.78rem; color: var(--muted); font-weight: 700; padding: 4px 0; }
+    .cal-day {
+      padding: 9px 4px; text-align: center; border-radius: 9px; border: 1px solid var(--border);
+      background: #0d1320; color: #fff; font-size: 0.86rem; cursor: pointer;
+    }
+    .cal-day.closed { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.5); color: #fca5a5; }
+    .cal-day.selected { background: var(--accent); color: #05131a; font-weight: 800; border-color: var(--accent); }
+    .slots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .slot {
+      padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: #0d1320; color: #fff; font-size: 0.86rem; cursor: pointer;
+    }
+    .slot.active { background: var(--green); color: #052e16; font-weight: 700; border-color: var(--green); }
+    .notice {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.88rem;
+      background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.45); color: #fecaca;
+    }
     .bottom-bar {
       position: fixed; left: 0; right: 0; bottom: 0;
-      background: rgba(11, 14, 20, 0.96); border-top: 1px solid var(--border);
-      padding: 12px 16px; display: flex; justify-content: center;
+      background: rgba(8, 11, 17, 0.96); border-top: 1px solid var(--border); padding: 12px 14px;
     }
     .bottom-inner {
-      width: 100%; max-width: 780px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      max-width: 820px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
-    .total-label { font-size: 0.8rem; color: var(--muted); }
-    .total-amt { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
+    .total { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
     .wa-btn {
       background: #25d366; color: #052e16; border: none; border-radius: 12px;
-      padding: 12px 18px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+      padding: 11px 16px; font-weight: 800; cursor: pointer; font-size: 0.92rem;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div class="brand">
+  <div class="wrap">
+    <div class="banner">
+      <div class="top-row">
         <h1>LAMPU LIGHT ITEMS</h1>
-        <p id="subTitle">ඔබේ bike එකේ වැඩේට යන මුදල කලින්ම බලාගන්න</p>
+        <button class="lang-btn" id="langBtn">English</button>
       </div>
-      <button class="lang-btn" id="langToggle">English</button>
+      <p class="guide" id="topGuide">
+        ඔයාගේ bike එක මේ list එකෙන් තෝරල කරගන්න ඕන වැඩ ටික තෝරන්න. ඉන්පසු පහල ඇති WhatsApp බොත්තම ඔබා ඇස්තමේන්තුව යවා booking එක දාගන්න.
+      </p>
     </div>
 
     <div class="card">
-      <h2 id="lblBike">1. ඔබේ විස්තර (Optional)</h2>
-      <div class="input-row">
-        <input type="text" id="custName" placeholder="ඔබේ නම / Your Name" />
-        <input type="text" id="bikeModel" placeholder="Bike Model (e.g. Pulsar NS200, FZ V2)" />
-      </div>
+      <h2 id="lblBike">1. Bike Model තෝරන්න</h2>
+      <select id="bikeSelect"></select>
     </div>
 
     <div class="card">
-      <h2 id="lblServices">2. අවශ්‍ය සේවාවන් තෝරන්න</h2>
-      <div id="servicesList"></div>
+      <h2 id="lblDrl">2. ඔබේ Bike එකට අදාල DRL / Lighting System (එකක් තෝරන්න)</h2>
+      <div id="drlList"></div>
+      <div id="bikeExtras"></div>
     </div>
 
     <div class="card">
-      <h2 id="lblSwitches">3. Switch වර්ග (Quantity එක තෝරන්න)</h2>
+      <h2 id="lblWiring">3. Wiring & Light Fixes</h2>
+      <div id="wiringList"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="lblSwitches">4. Switch වර්ග (Quantity එක තෝරන්න)</h2>
       <div id="switchesList"></div>
     </div>
 
     <div class="card">
-      <h2 id="lblSockets">4. Easy-Removal Sockets (Headlight / Service පහසුවට)</h2>
+      <h2 id="lblSockets">5. Headlight / Service Sockets</h2>
+      <p class="hint" id="socketHint">
+        ඔයාගේ headlight මූණ පහසුවෙන් ගලවගන්න socket එකක් add කරමුද? Garage එකකදි හෝ service එකකදි wire කපන්නේ නැතුව ගලවගන්න පුළුවන්.
+      </p>
       <div id="socketsList"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="lblBooking">6. දිනය සහ වේලාව තෝරා Booking එක දාගන්න</h2>
+      <p class="hint" id="calHint">
+        සෑම බදාදා (Wednesday) දිනකම අපි වසා ඇත. නිවාඩු දින බලාගෙන ඔබට එන්න පුළුවන් දිනය සහ වේලාව select කරන්න.
+      </p>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <button class="qty-btn" style="width:auto;padding:0 12px;" onclick="shiftMonth(-1)">◀</button>
+        <strong id="monthLabel"></strong>
+        <button class="qty-btn" style="width:auto;padding:0 12px;" onclick="shiftMonth(1)">▶</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div id="closedMsg" class="notice" style="display:none;"></div>
+      <div class="slots" id="slotList"></div>
     </div>
   </div>
 
   <div class="bottom-bar">
     <div class="bottom-inner">
       <div>
-        <div class="total-label" id="lblTotal">ආසන්න මුළු මුදල (Estimated Total)</div>
-        <div class="total-amt" id="totalAmt">Rs. 0</div>
+        <div style="font-size:0.78rem;color:var(--muted);" id="lblTotal">Estimated Total</div>
+        <div class="total" id="totalVal">Rs. 0</div>
+        <div style="font-size:0.75rem;color:var(--muted);" id="bookingSummary">Date/Time: Not selected</div>
       </div>
-      <button class="wa-btn" id="waBtn">WhatsApp Send</button>
+      <button class="wa-btn" id="waBtn" onclick="sendWhatsApp()">ඇස්තමේන්තුව යවා Booking දාගන්න</button>
     </div>
   </div>
 
   <script>
-    const FALLBACK_PRICES = {
-      services: [
-        { id: 'drl', nameSi: 'RGB DRL Fix කිරීම', nameEn: 'RGB DRL Fixing', price: 2500, note: 'Bike එක අනුව මිල වෙනස් වේ' },
-        { id: 'double_sig', nameSi: 'Double Signal', nameEn: 'Double Signal', price: 300 },
-        { id: 'onlight_off', nameSi: 'Onlight Off කිරීම', nameEn: 'Onlight Off Wiring', price: 600 },
-        { id: 'magneto_onlight', nameSi: 'Magneto Onlight කිරීම', nameEn: 'Magneto Onlight', price: 750 },
-        { id: 'double_moxi', nameSi: 'Double Signal + Moxi Flasher', nameEn: 'Double Signal with Moxi Flasher', price: 1650 },
-        { id: 'park_moxi', nameSi: 'Parking Light Blind Mode + Moxi Flasher', nameEn: 'Parking Light Blind Mode with Moxi Flasher', price: 1850 },
-        { id: 'park_blink', nameSi: 'Parking Light Blink', nameEn: 'Parking Light Blink', price: 225 },
-        { id: 'get_normal', nameSi: 'Normal Get Light (Fix කිරීමත් එක්ක)', nameEn: 'Normal Get Light (with Fixing)', price: 1350 },
-        { id: 'get_waterproof', nameSi: 'Waterproof Get Light (Fix කිරීමත් එක්ක)', nameEn: 'Waterproof Get Light (with Fixing)', price: 1950 },
-        { id: 'kaier_v6', nameSi: 'Kaier V6 Headlight Bulb', nameEn: 'Kaier V6 Headlight Bulb', price: 2100 }
-      ],
-      switches: [
-        { id: 'sw_normal', nameSi: 'Normal Handle Switch', nameEn: 'Normal Handle Switch', price: 250 },
-        { id: 'sw_waterproof', nameSi: 'Waterproof Light Switch', nameEn: 'Waterproof Light Switch', price: 800 },
-        { id: 'sw_metal', nameSi: 'Metal Switch', nameEn: 'Metal Switch', price: 1100 }
-      ],
-      sockets: [
-        { id: 'sk_2pin', nameSi: '2 Pin Socket (පහසුවෙන් ගලවන්න)', nameEn: '2 Pin Socket (Easy Removal)', price: 300 },
-        { id: 'sk_3pin', nameSi: '3 Pin Socket (පහසුවෙන් ගලවන්න)', nameEn: '3 Pin Socket (Easy Removal)', price: 350 },
-        { id: 'sk_4pin', nameSi: '4 Pin Socket (පහසුවෙන් ගලවන්න)', nameEn: '4 Pin Socket (Easy Removal)', price: 400 }
-      ]
-    };
-
-    const DATA = window.LAMPU_DEFAULT_PRICES || FALLBACK_PRICES;
+    const CFG = window.LAMPU_SHOP_CONFIG;
     let lang = 'si';
-    const selectedServices = new Set();
+    let selectedBike = Object.keys(CFG.bikeModels)[0];
+    let selectedDrlId = null;
+    const selectedExtras = new Set();
+    const selectedWiring = new Set();
     const qtyMap = {};
+    let viewDate = new Date();
+    viewDate.setDate(1);
+    let selectedDateStr = null;
+    let selectedSlot = null;
 
-    function itemName(item) { return lang === 'si' ? item.nameSi : item.nameEn; }
+    function t(obj) { return lang === 'si' ? obj.nameSi : obj.nameEn; }
 
-    function render() {
-      document.getElementById('langToggle').textContent = lang === 'si' ? 'English' : 'සිංහල';
-      document.getElementById('subTitle').textContent = lang === 'si'
-        ? 'ඔබේ bike එකේ වැඩේට යන මුදල කලින්ම බලාගන්න'
-        : 'Estimate your bike modification cost before visiting';
-      document.getElementById('lblBike').textContent = lang === 'si' ? '1. ඔබේ විස්තර (Optional)' : '1. Your Details (Optional)';
-      document.getElementById('lblServices').textContent = lang === 'si' ? '2. අවශ්‍ය සේවාවන් තෝරන්න' : '2. Select Services';
-      document.getElementById('lblSwitches').textContent = lang === 'si' ? '3. Switch වර්ග (Quantity එක තෝරන්න)' : '3. Switches (Choose Quantity)';
-      document.getElementById('lblSockets').textContent = lang === 'si' ? '4. Easy-Removal Sockets (Headlight / Service පහසුවට)' : '4. Easy-Removal Sockets';
-      document.getElementById('lblTotal').textContent = lang === 'si' ? 'ආසන්න මුළු මුදල' : 'Estimated Total';
-
-      const sList = document.getElementById('servicesList');
-      sList.innerHTML = '';
-      DATA.services.forEach(s => {
-        const checked = selectedServices.has(s.id);
-        const div = document.createElement('div');
-        div.className = 'item' + (checked ? ' selected' : '');
-        div.innerHTML = `
-          <div class="item-left">
-            <input type="checkbox" ${checked ? 'checked' : ''} />
-            <div>
-              <div class="item-name">${itemName(s)}</div>
-              ${s.note ? `<div class="item-note">${s.note}</div>` : ''}
-            </div>
-          </div>
-          <div class="price">Rs. ${Number(s.price).toLocaleString()}</div>
-        `;
-        div.onclick = () => {
-          if (selectedServices.has(s.id)) selectedServices.delete(s.id);
-          else selectedServices.add(s.id);
-          render();
-        };
-        sList.appendChild(div);
-      });
-
-      renderQtyList('switchesList', DATA.switches);
-      renderQtyList('socketsList', DATA.sockets);
-      updateTotal();
+    function initBikes() {
+      const sel = document.getElementById('bikeSelect');
+      sel.innerHTML = Object.keys(CFG.bikeModels).map(m => `<option value="${m}">${m}</option>`).join('');
+      sel.value = selectedBike;
+      sel.onchange = () => {
+        selectedBike = sel.value;
+        selectedDrlId = null;
+        selectedExtras.clear();
+        renderAll();
+      };
     }
 
-    function renderQtyList(containerId, items) {
-      const el = document.getElementById(containerId);
-      el.innerHTML = '';
-      items.forEach(item => {
-        const q = qtyMap[item.id] || 0;
+    function renderDrl() {
+      const bikeData = CFG.bikeModels[selectedBike];
+      const drlEl = document.getElementById('drlList');
+      drlEl.innerHTML = '';
+      bikeData.drlOptions.forEach(opt => {
+        const active = selectedDrlId === opt.id;
         const div = document.createElement('div');
-        div.className = 'item' + (q > 0 ? ' selected' : '');
+        div.className = 'option-row' + (active ? ' active' : '');
+        div.innerHTML = `<span>${t(opt)}</span><span class="price">Rs. ${opt.price.toLocaleString()}</span>`;
+        div.onclick = () => { selectedDrlId = active ? null : opt.id; renderDrl(); updateTotal(); };
+        drlEl.appendChild(div);
+      });
+
+      const extEl = document.getElementById('bikeExtras');
+      extEl.innerHTML = '';
+      if (bikeData.extras && bikeData.extras.length) {
+        extEl.innerHTML = `<div class="hint" style="margin-top:8px;">${lang === 'si' ? 'මෙම Bike එකට විශේෂ Add-ons:' : 'Special Add-ons for this Bike:'}</div>`;
+        bikeData.extras.forEach(ex => {
+          const active = selectedExtras.has(ex.id);
+          const div = document.createElement('div');
+          div.className = 'option-row' + (active ? ' active' : '');
+          div.innerHTML = `<span>${t(ex)}</span><span class="price">Rs. ${ex.price.toLocaleString()}</span>`;
+          div.onclick = () => { active ? selectedExtras.delete(ex.id) : selectedExtras.add(ex.id); renderDrl(); updateTotal(); };
+          extEl.appendChild(div);
+        });
+      }
+    }
+
+    function renderToggleList(elId, items, setObj) {
+      const el = document.getElementById(elId);
+      el.innerHTML = '';
+      items.forEach(it => {
+        const active = setObj.has(it.id);
+        const div = document.createElement('div');
+        div.className = 'option-row' + (active ? ' active' : '');
+        div.innerHTML = `<span>${t(it)}</span><span class="price">Rs. ${it.price.toLocaleString()}</span>`;
+        div.onclick = () => { active ? setObj.delete(it.id) : setObj.add(it.id); renderToggleList(elId, items, setObj); updateTotal(); };
+        el.appendChild(div);
+      });
+    }
+
+    function renderQtyList(elId, items) {
+      const el = document.getElementById(elId);
+      el.innerHTML = '';
+      items.forEach(it => {
+        const q = qtyMap[it.id] || 0;
+        const div = document.createElement('div');
+        div.className = 'option-row' + (q > 0 ? ' active' : '');
         div.style.cursor = 'default';
         div.innerHTML = `
-          <div>
-            <div class="item-name">${itemName(item)}</div>
-            <div class="price" style="font-size:0.85rem;">Rs. ${Number(item.price).toLocaleString()} each</div>
-          </div>
+          <div><div>${t(it)}</div><div class="price" style="font-size:0.82rem;">Rs. ${it.price.toLocaleString()}</div></div>
           <div class="qty-box">
-            <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+            <button class="qty-btn" onclick="changeQty('${it.id}',-1)">-</button>
             <span class="qty-val">${q}</span>
-            <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+            <button class="qty-btn" onclick="changeQty('${it.id}',1)">+</button>
           </div>
         `;
         el.appendChild(div);
       });
     }
 
-    window.changeQty = function(id, delta) {
-      qtyMap[id] = Math.max(0, (qtyMap[id] || 0) + delta);
-      render();
+    window.changeQty = function(id, d) {
+      qtyMap[id] = Math.max(0, (qtyMap[id] || 0) + d);
+      renderQtyList('switchesList', CFG.switches);
+      renderQtyList('socketsList', CFG.sockets);
+      updateTotal();
+    };
+
+    function formatDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function isClosed(d) {
+      const ds = formatDate(d);
+      return CFG.closedWeekdays.includes(d.getDay()) || CFG.closedDates.includes(ds);
+    }
+
+    window.shiftMonth = function(delta) {
+      viewDate.setMonth(viewDate.getMonth() + delta);
+      renderCalendar();
+    };
+
+    function renderCalendar() {
+      const grid = document.getElementById('calGrid');
+      const labels = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      grid.innerHTML = labels.map(l => `<div class="cal-hdr">${l}</div>`).join('');
+      document.getElementById('monthLabel').textContent = viewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      const firstDay = new Date(viewDate.getFullYear(), viewDate.getMonth(), 1).getDay();
+      const daysInMonth = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 0).getDate();
+      for (let i = 0; i < firstDay; i++) grid.innerHTML += '<div></div>';
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const d = new Date(viewDate.getFullYear(), viewDate.getMonth(), day);
+        const ds = formatDate(d);
+        const closed = isClosed(d);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-day' + (closed ? ' closed' : '') + (selectedDateStr === ds ? ' selected' : '');
+        btn.textContent = day;
+        btn.onclick = () => {
+          selectedDateStr = ds;
+          const msg = document.getElementById('closedMsg');
+          if (closed) {
+            selectedSlot = null;
+            msg.style.display = 'block';
+            msg.textContent = lang === 'si'
+              ? 'සෑම බදාදා දිනකම අපි වසා ඇත (Closed on Wednesdays). වෙනත් දිනයක් තෝරන්න.'
+              : 'We are closed every Wednesday. Please choose another date.';
+          } else {
+            msg.style.display = 'none';
+          }
+          renderCalendar();
+          renderSlots(closed);
+          updateTotal();
+        };
+        grid.appendChild(btn);
+      }
+      renderSlots(selectedDateStr ? isClosed(new Date(selectedDateStr + 'T00:00:00')) : true);
+    }
+
+    function renderSlots(closed) {
+      const el = document.getElementById('slotList');
+      if (!selectedDateStr || closed) { el.innerHTML = ''; return; }
+      el.innerHTML = CFG.timeSlots.map(s => `
+        <button type="button" class="slot ${selectedSlot === s ? 'active' : ''}" onclick="pickSlot('${s}')">${s}</button>
+      `).join('');
+    }
+
+    window.pickSlot = function(s) {
+      selectedSlot = s;
+      renderSlots(false);
+      updateTotal();
     };
 
     function calcTotal() {
-      let total = 0;
-      DATA.services.forEach(s => { if (selectedServices.has(s.id)) total += Number(s.price); });
-      [...DATA.switches, ...DATA.sockets].forEach(i => { total += (qtyMap[i.id] || 0) * Number(i.price); });
-      return total;
+      let sum = 0;
+      const bikeData = CFG.bikeModels[selectedBike];
+      const drl = bikeData.drlOptions.find(o => o.id === selectedDrlId);
+      if (drl) sum += drl.price;
+      (bikeData.extras || []).forEach(e => { if (selectedExtras.has(e.id)) sum += e.price; });
+      CFG.wiringServices.forEach(w => { if (selectedWiring.has(w.id)) sum += w.price; });
+      [...CFG.switches, ...CFG.sockets].forEach(i => { sum += (qtyMap[i.id] || 0) * i.price; });
+      return sum;
     }
 
     function updateTotal() {
-      document.getElementById('totalAmt').textContent = 'Rs. ' + calcTotal().toLocaleString();
+      document.getElementById('totalVal').textContent = 'Rs. ' + calcTotal().toLocaleString();
+      document.getElementById('bookingSummary').textContent =
+        `Booking: ${selectedDateStr || 'Not selected'} ${selectedSlot ? 'at ' + selectedSlot : ''}`;
     }
 
-    document.getElementById('langToggle').onclick = () => { lang = lang === 'si' ? 'en' : 'si'; render(); };
+    function renderAll() {
+      renderDrl();
+      renderToggleList('wiringList', CFG.wiringServices, selectedWiring);
+      renderQtyList('switchesList', CFG.switches);
+      renderQtyList('socketsList', CFG.sockets);
+      updateTotal();
+    }
 
-    document.getElementById('waBtn').onclick = () => {
-      const lines = ['*LAMPU LIGHT ITEMS — Cost Estimate*'];
-      const name = document.getElementById('custName').value.trim();
-      const bike = document.getElementById('bikeModel').value.trim();
-      if (name) lines.push(`Name: ${name}`);
-      if (bike) lines.push(`Bike: ${bike}`);
-      lines.push('');
-      DATA.services.forEach(s => {
-        if (selectedServices.has(s.id)) lines.push(`• ${s.nameSi} - Rs. ${Number(s.price).toLocaleString()}`);
-      });
-      [...DATA.switches, ...DATA.sockets].forEach(i => {
-        const q = qtyMap[i.id] || 0;
-        if (q > 0) lines.push(`• ${i.nameSi} x ${q} = Rs. ${(q * Number(i.price)).toLocaleString()}`);
-      });
-      lines.push('', `*Estimated Total: Rs. ${calcTotal().toLocaleString()}*`);
-      const url = 'https://wa.me/94788954970?text=' + encodeURIComponent(lines.join('\n'));
-      window.open(url, '_blank');
+    document.getElementById('langBtn').onclick = () => {
+      lang = lang === 'si' ? 'en' : 'si';
+      document.getElementById('langBtn').textContent = lang === 'si' ? 'English' : 'සිංහල';
+      document.getElementById('topGuide').textContent = lang === 'si'
+        ? 'ඔයාගේ bike එක මේ list එකෙන් තෝරල කරගන්න ඕන වැඩ ටික තෝරන්න. ඉන්පසු පහල ඇති WhatsApp බොත්තම ඔබා ඇස්තමේන්තුව යවා booking එක දාගන්න.'
+        : 'Select your bike from the list, pick the lighting & wiring work you need, then tap WhatsApp below to send your estimate and book.';
+      document.getElementById('waBtn').textContent = lang === 'si'
+        ? 'ඇස්තමේන්තුව යවා Booking දාගන්න'
+        : 'Send Estimate & Book';
+      renderAll();
     };
 
-    render();
+    window.sendWhatsApp = function() {
+      const bikeData = CFG.bikeModels[selectedBike];
+      const lines = ['*LAMPU LIGHT ITEMS — Estimate & Booking*', `Bike: ${selectedBike}`];
+      const drl = bikeData.drlOptions.find(o => o.id === selectedDrlId);
+      if (drl) lines.push(`• ${drl.nameSi} - Rs. ${drl.price.toLocaleString()}`);
+      (bikeData.extras || []).forEach(e => { if (selectedExtras.has(e.id)) lines.push(`• ${e.nameSi} - Rs. ${e.price.toLocaleString()}`); });
+      CFG.wiringServices.forEach(w => { if (selectedWiring.has(w.id)) lines.push(`• ${w.nameSi} - Rs. ${w.price.toLocaleString()}`); });
+      [...CFG.switches, ...CFG.sockets].forEach(i => {
+        const q = qtyMap[i.id] || 0;
+        if (q > 0) lines.push(`• ${i.nameSi} x ${q} = Rs. ${(q * i.price).toLocaleString()}`);
+      });
+      lines.push(`*Estimated Total: Rs. ${calcTotal().toLocaleString()}*`);
+      if (selectedDateStr) lines.push(`Preferred Date: ${selectedDateStr} (${selectedSlot || 'Any time'})`);
+      window.open(`https://wa.me/94${CFG.phone.slice(1)}?text=` + encodeURIComponent(lines.join('
+')), '_blank');
+    };
+
+    initBikes();
+    renderAll();
+    renderCalendar();
   </script>
 </body>
 </html>
