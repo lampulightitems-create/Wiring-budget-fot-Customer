@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LAMPU LIGHT ITEMS — Estimate & Booking</title>
-  <script src="prices.js"></script>
   <style>
     :root {
       --bg: #080b11;
@@ -19,7 +18,7 @@
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      margin: 0; color: var(--text); padding: 14px; padding-bottom: 105px;
+      margin: 0; color: var(--text); padding: 14px; padding-bottom: 118px;
       background:
         radial-gradient(circle at top right, rgba(0,229,255,0.16), transparent 45%),
         radial-gradient(circle at bottom left, rgba(255,61,129,0.14), transparent 45%),
@@ -161,11 +160,134 @@
   </div>
 
   <script>
-    const CFG = window.LAMPU_SHOP_CONFIG;
-    if (!CFG) {
-      document.body.innerHTML = '<div style="padding:24px;color:#fff;font-family:system-ui;"><h2>prices.js file එක load වුණේ නෑ</h2><p>කරුණාකර <strong>index.html</strong> සහ <strong>prices.js</strong> එකම folder එකේ තියෙනවද කියලා බලන්න (filename එක <code>prices_2.js</code> නෙවෙයි <code>prices.js</code> වෙන්න ඕන).</p></div>';
-      throw new Error('LAMPU_SHOP_CONFIG missing');
-    }
+    const CFG = {
+      shopName: "LAMPU LIGHT ITEMS",
+      location: "No. 57/3, Gonagaldeniya, Waharaka",
+      phone: "0788954970",
+      closedWeekdays: [3], // 3 = Wednesday (සෑම බදාදා දිනකම වසා ඇත)
+      closedDates: [], // Extra closed dates e.g. ["2027-01-15"]
+      timeSlots: ["09:00 AM", "11:00 AM", "01:30 PM", "03:30 PM"],
+
+      bikeModels: {
+        "N160": {
+          drlOptions: [
+            { id: "n160_single", nameSi: "තනිපාට DRL එකක්", nameEn: "Single Color DRL", price: 2450 },
+            { id: "n160_rgb_sides", nameSi: "මූණ දෙපැත්ත RGB කිරීම", nameEn: "Face Sides RGB", price: 3950 },
+            { id: "n160_rgb_4line", nameSi: "Line 4කින් RGB කිරීම", nameEn: "4-Line RGB", price: 4500 },
+            { id: "n160_rgb_eyes", nameSi: "ඇස් 2 RGB කිරීම", nameEn: "Dual Eyes RGB", price: 4500 },
+            { id: "n160_eyes_blink", nameSi: "ඇස් 2 නිවි නිවී පත්තු කිරීම", nameEn: "Dual Eyes Blinking", price: 1850 },
+            { id: "n160_tail_rgb", nameSi: "Tail light RGB කිරීම", nameEn: "Tail Light RGB", price: 4000 }
+          ],
+          extras: [
+            { id: "n160_moxi_ds", nameSi: "Moxi flasher සමඟ double signal", nameEn: "Double Signal with Moxi Flasher", price: 1650 }
+          ]
+        },
+        "Hero Xtream": {
+          drlOptions: [
+            { id: "xt_single", nameSi: "තනිපාට DRL එකක්", nameEn: "Single Color DRL", price: 2450 },
+            { id: "xt_double", nameSi: "පාට 2 DRL එකක්", nameEn: "Double Color DRL", price: 2750 },
+            { id: "xt_rgb_sides", nameSi: "මූණ දෙපැත්ත RGB කිරීම", nameEn: "Face Sides RGB", price: 3950 },
+            { id: "xt_rgb_inside", nameSi: "Headlight ඇතුලෙන් RGB කිරීම", nameEn: "Inside Headlight RGB", price: 4500 },
+            { id: "xt_rgb_eyes", nameSi: "ඇස් 2 RGB කිරීම", nameEn: "Dual Eyes RGB", price: 4500 },
+            { id: "xt_eyes_blink", nameSi: "ඇස් 2 නිවි නිවී පත්තු කිරීම", nameEn: "Dual Eyes Blinking", price: 1850 }
+          ],
+          extras: []
+        },
+        "Hero Hunk 160 R": {
+          drlOptions: [
+            { id: "hk_single", nameSi: "තනිපාට DRL එකක්", nameEn: "Single Color DRL", price: 2450 },
+            { id: "hk_double", nameSi: "පාට 2 DRL එකක්", nameEn: "Double Color DRL", price: 2750 },
+            { id: "hk_rgb_sides", nameSi: "මූණ දෙපැත්ත RGB කිරීම", nameEn: "Face Sides RGB", price: 3950 },
+            { id: "hk_rgb_inside", nameSi: "Headlight ඇතුලෙන් RGB කිරීම", nameEn: "Inside Headlight RGB", price: 4500 },
+            { id: "hk_rgb_eyes", nameSi: "ඇස් 2 RGB කිරීම", nameEn: "Dual Eyes RGB", price: 4500 },
+            { id: "hk_eyes_blink", nameSi: "ඇස් 2 නිවි නිවී පත්තු කිරීම", nameEn: "Dual Eyes Blinking", price: 1850 }
+          ],
+          extras: []
+        },
+        "Pulsar NS200 BS3 / BS4": {
+          drlOptions: [
+            { id: "ns34_2stripe", nameSi: "2 Stripe DRL (Single Color)", nameEn: "2 Stripe DRL (Single Color)", price: 2650 },
+            { id: "ns34_4stripe", nameSi: "4 Stripe DRL (Double Color)", nameEn: "4 Stripe DRL (Double Color)", price: 3250 },
+            { id: "ns34_rgb", nameSi: "NS200 BS4 RGB DRL (App Control)", nameEn: "NS200 BS4 RGB DRL (App Control)", price: 3950 },
+            { id: "ns34_tail_rgb", nameSi: "Tail light RGB කිරීම", nameEn: "Tail Light RGB", price: 4000 }
+          ],
+          extras: []
+        },
+        "Pulsar NS200 BS6 / BS7": {
+          drlOptions: [
+            { id: "ns67_rgb", nameSi: "NS200 BS7 RGB DRL (App Control)", nameEn: "NS200 BS7 RGB DRL (App Control)", price: 4250 },
+            { id: "ns67_tail_rgb", nameSi: "Tail light RGB කිරීම", nameEn: "Tail Light RGB", price: 4000 },
+            { id: "ns67_eyes_blink", nameSi: "ඇස් 2 නිවි නිවී පත්තු කිරීම", nameEn: "Dual Eyes Blinking", price: 1850 }
+          ],
+          extras: [
+            { id: "ns67_moxi_ds", nameSi: "Moxi flasher සමඟ double signal", nameEn: "Double Signal with Moxi Flasher", price: 1650 }
+          ]
+        },
+        "CT100 / Platina": {
+          drlOptions: [
+            { id: "ct_2stripe", nameSi: "2 Stripe DRL (Single Color)", nameEn: "2 Stripe DRL (Single Color)", price: 2250 },
+            { id: "ct_4stripe", nameSi: "4 Stripe DRL (Double Color)", nameEn: "4 Stripe DRL (Double Color)", price: 2750 },
+            { id: "ct_6stripe", nameSi: "6 Stripe DRL (Triple Color)", nameEn: "6 Stripe DRL (Triple Color)", price: 3200 },
+            { id: "ct_rgb", nameSi: "RGB DRL (App Control)", nameEn: "RGB DRL (App Control)", price: 3750 }
+          ],
+          extras: []
+        },
+        "Yamaha FZ V1 / V2": {
+          drlOptions: [
+            { id: "fz_2stripe", nameSi: "2 Stripe Out (Single Color)", nameEn: "2 Stripe Out (Single Color)", price: 2000 },
+            { id: "fz_rgb", nameSi: "RGB DRL (App Control)", nameEn: "RGB DRL (App Control)", price: 3500 }
+          ],
+          extras: []
+        },
+        "Pulsar 135 / 150 / 180": {
+          drlOptions: [
+            { id: "p150_2stripe", nameSi: "2 Stripe (Single Color)", nameEn: "2 Stripe (Single Color)", price: 2650 },
+            { id: "p150_4stripe", nameSi: "4 Stripe (Double Color)", nameEn: "4 Stripe (Double Color)", price: 3200 },
+            { id: "p150_rgb", nameSi: "RGB DRL (App Control)", nameEn: "RGB DRL (App Control)", price: 4500 }
+          ],
+          extras: []
+        },
+        "Discovery (All Models)": {
+          drlOptions: [
+            { id: "disc_2stripe", nameSi: "2 Stripe DRL (Single Color)", nameEn: "2 Stripe DRL (Single Color)", price: 2350 },
+            { id: "disc_4stripe", nameSi: "4 Stripe DRL (Double Color)", nameEn: "4 Stripe DRL (Double Color)", price: 2850 },
+            { id: "disc_rgb", nameSi: "Discovery RGB DRL (App Control)", nameEn: "Discovery RGB DRL (App Control)", price: 4250 }
+          ],
+          extras: []
+        },
+        "Honda DIO": {
+          drlOptions: [
+            { id: "dio_2stripe", nameSi: "2 Stripe DRL (Single Color)", nameEn: "2 Stripe DRL (Single Color)", price: 2450 },
+            { id: "dio_4stripe", nameSi: "4 Stripe DRL (Double Color)", nameEn: "4 Stripe DRL (Double Color)", price: 3000 },
+            { id: "dio_rgb", nameSi: "Honda DIO RGB DRL (App Control)", nameEn: "Honda DIO RGB DRL (App Control)", price: 4500 }
+          ],
+          extras: []
+        }
+      },
+
+      wiringServices: [
+        { id: "double_signal", nameSi: "Double Signal සවි කිරීම", nameEn: "Double Signal Wiring", price: 300 },
+        { id: "onlight_off", nameSi: "Onlight OFF කිරීම", nameEn: "Onlight OFF Wiring", price: 600 },
+        { id: "magneto_onlight", nameSi: "Magneto Onlight (AC / DC)", nameEn: "Magneto Onlight (AC / DC)", price: 750 },
+        { id: "moxi_ds", nameSi: "Double Signal with MOXI Flasher", nameEn: "Double Signal with MOXI", price: 1650 },
+        { id: "moxi_park", nameSi: "Parking Light Blinking Mode with MOXI", nameEn: "Parking Blink with MOXI", price: 1650 },
+        { id: "box_headlight", nameSi: "Box Head Light සවි කිරීම (Light + Bracket)", nameEn: "Box Head Light Fixing", price: 3800 },
+        { id: "jet_normal", nameSi: "Normal Jet Light සවි කිරීම", nameEn: "Normal Jet Light Fixing", price: 1350 },
+        { id: "jet_wp", nameSi: "Waterproof Jet Light සවි කිරීම", nameEn: "Waterproof Jet Light Fixing", price: 1950 }
+      ],
+
+      switches: [
+        { id: "sw_normal", nameSi: "Normal Switch", nameEn: "Normal Handle Switch", price: 250 },
+        { id: "sw_wp", nameSi: "Waterproof Switch", nameEn: "Waterproof Light Switch", price: 800 },
+        { id: "sw_metal", nameSi: "Metal Switch", nameEn: "Metal Switch", price: 1100 }
+      ],
+
+      sockets: [
+        { id: "sk_2pin", nameSi: "2 Pin Socket", nameEn: "2 Pin Socket", price: 300 },
+        { id: "sk_3pin", nameSi: "3 Pin Socket", nameEn: "3 Pin Socket", price: 350 },
+        { id: "sk_4pin", nameSi: "4 Pin Socket", nameEn: "4 Pin Socket", price: 400 }
+      ]
+    };
 
     let lang = 'si';
     let selectedBike = Object.keys(CFG.bikeModels)[0];
